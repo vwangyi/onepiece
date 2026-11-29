@@ -28,6 +28,7 @@ module.exports = (_, { mode }) => {
     entry: './src/app/main.ts',
     output: {
       path: path.resolve(__dirname, './dist'),
+      publicPath: '/',
       clean: true,
       chunkFilename: 'js/[name]_[chunkhash:8].chunk.js',
       assetModuleFilename: 'assets/[name]_[contenthash:8][ext][query]',

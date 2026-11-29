@@ -24,6 +24,10 @@
     "prepare": "husky",
     "commit": "git-cz",
     "test": "vitest",
+    "// 统一build所有子包": " pnpm build:packages",
+    "build:packages": "",
+    "// 统一publish所有子包": "pnpm publish:packages",
+    "publish:packages": "",
     "publish:utils": "pnpm --filter \"onepiece-utils\" publish --no-git-checks",
     "kill-port": "node scripts/kill-port.mjs"
   },

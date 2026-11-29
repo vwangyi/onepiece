@@ -153,7 +153,7 @@ export const links = [
     key: 25,
     title: 'Ant Design Vue',
     link: 'https://antdv.com/components/overview-cn',
-    keywords: ['antdv', 'ant design vue', '组件库'],
+    keywords: ['antd', 'antdv', 'ant design vue', '组件库'],
   },
   {
     key: 26,
