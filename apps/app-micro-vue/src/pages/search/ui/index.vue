@@ -1,16 +1,25 @@
 <script setup lang="ts">
 import gSvg from './g-svg.svg';
 import GoogleSvg from './google-svg.svg';
-import { computed, reactive, ref, watch, onMounted } from 'vue';
-import { setFavicon, setEmojiFavicon } from 'onepiece-utils';
+import { computed, reactive, ref, watch, onMounted, useTemplateRef } from 'vue';
+import {
+  setFavicon,
+  randomRGB,
+  randomLightColor,
+  randomDarkColor,
+  backgroundColor,
+} from 'onepiece-utils';
 import { useSearchStore } from '@/pages/search/model/search';
 
 const searchStore = useSearchStore();
+
+const inputRef = useTemplateRef('inputRef');
 
 onMounted(() => {
   document.title = 'Google';
   setFavicon(gSvg);
   searchStore.updateLinks();
+  inputRef.value?.focus();
 });
 
 function handleEnter() {
@@ -21,37 +30,40 @@ function handleEnter() {
 
 <template>
   <div class="search">
-    <div class="content">
-      <div class="google-logo">
+    <div class="header">
+      <button>todo</button>
+    </div>
+    <div class="google-logo">
+      <div class="img">
         <img
           :src="GoogleSvg"
           alt="google"
         />
       </div>
-      <div class="google-search">
+    </div>
+    <div class="google-search">
+      <div
+        class="google-add"
+        title="添加常用链接"
+        @click="$router.push('/links')"
+      >
+        <div class="img iconfont icon-jiahao1"></div>
+      </div>
+      <input
+        ref="inputRef"
+        class="google-inp"
+        type="text"
+        :value="searchStore.keyword"
+        @input="
+          e => searchStore.updateKeyword((e.target as HTMLInputElement).value)
+        "
+        @keyup.enter="handleEnter"
+      />
+      <div class="google-enter">
         <div
-          class="google-add"
-          title="添加常用链接"
-          @click="$router.push('/links')"
-        >
-          <div class="img iconfont icon-jiahao1"></div>
-        </div>
-
-        <input
-          class="google-inp"
-          type="text"
-          :value="searchStore.keyword"
-          @input="
-            e => searchStore.updateKeyword((e.target as HTMLInputElement).value)
-          "
-          @keyup.enter="handleEnter"
-        />
-        <div class="google-enter">
-          <div
-            class="img iconfont icon-Machuichejian"
-            :style="{ opacity: searchStore.keyword.length ? 1 : 0.4 }"
-          ></div>
-        </div>
+          class="img iconfont icon-Machuichejian"
+          :style="{ opacity: searchStore.keyword.length ? 1 : 0.4 }"
+        ></div>
       </div>
     </div>
   </div>
@@ -63,21 +75,35 @@ function handleEnter() {
   height: 100vh;
   background-color: #22242a; /* 暗色背景色 */
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
 }
 
-.content {
-  max-width: 700px;
-  min-width: 272px;
-  height: auto;
-  // background-color: aquamarine;
+.header {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .google-logo {
-  width: 272px;
+  width: 100%;
   height: 92px;
-  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 80px 0 16px 0;
+  .img {
+    width: 272px;
+    height: 92px;
+
+    > img {
+      width: 100%;
+      height: 100%;
+    }
+  }
 }
 
 .google-search {
@@ -121,15 +147,11 @@ function handleEnter() {
     color: white;
   }
 }
-
 .google-add {
   cursor: pointer;
   @extend %btn-base;
 }
 .google-enter {
   @extend %btn-base;
-}
-.google-add:hover .img {
-  background-color: #4d5157 !important;
 }
 </style>
