@@ -234,6 +234,12 @@ export const links = [
     keywords: ['bilibili', 'b站', '视频'],
   },
   {
+    key: 40,
+    title: 'query',
+    link: 'https://tanstack.com.cn/query/latest/docs/framework/vue/quick-start',
+    keywords: ['query'],
+  },
+  {
     key: 41,
     title: '语雀',
     link: 'https://www.yuque.com/dashboard/collections',
