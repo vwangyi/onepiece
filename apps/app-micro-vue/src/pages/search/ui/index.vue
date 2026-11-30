@@ -31,7 +31,14 @@ function handleEnter() {
 <template>
   <div class="search">
     <div class="header">
-      <button>todo</button>
+      <a-button
+        v-for="value in ['消息', '游戏', '商城', '代办', '登录', '后台', 'ERP']"
+        :key="value"
+        style="margin: 0 8px"
+        @click="$router.push('/tasks')"
+      >
+        {{ value }}
+      </a-button>
     </div>
     <div class="google-logo">
       <div class="img">

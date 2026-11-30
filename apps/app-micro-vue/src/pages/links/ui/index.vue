@@ -3,9 +3,9 @@ import { computed, reactive, ref } from 'vue';
 import type { ComputedRef, Ref, UnwrapRef } from 'vue';
 import { CheckOutlined, EditOutlined } from '@ant-design/icons-vue';
 import { cloneDeep } from 'lodash-es';
-import { useLinksStore } from '../model/links';
+import { useLinkStore } from '../model/link';
 
-const linksStore = useLinksStore();
+const linksStore = useLinkStore();
 
 interface DataItem {
   key: string;

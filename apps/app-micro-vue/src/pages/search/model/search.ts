@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import * as searchApi from '../api/search';
+// import * as searchApi from '../api/search';
+import { getSearch } from 'onepiece-api';
 
 interface Links {
   key: number;
@@ -20,7 +21,7 @@ export const useSearchStore = defineStore('search', () => {
 
   async function updateLinks() {
     // 调用后端api接口方法 都应该传泛型 并且泛型和返回值数据类型一致
-    links.value = await searchApi.getSearch<Links[]>();
+    links.value = await getSearch<Links[]>();
   }
 
   function handleSearch(keyword: string) {

@@ -8,7 +8,10 @@ interface DataItem {
   age: string;
   address: string;
 }
-export const useLinksStore = defineStore('links', () => {
+
+export const useLinkQuery = () => {};
+
+export const useLinkStore = defineStore('links', () => {
   const linkColumns = ref(columns);
 
   const links: Ref<DataItem[]> = ref<DataItem[]>(dataSource);
