@@ -1,5 +1,5 @@
-import { links } from './data';
-import type { ResponseData } from 'onepiece-api';
+import { links } from './search-data';
+
 export async function getSearch<T>(): Promise<T> {
   return await new Promise(resolve => {
     resolve(links as T);

@@ -160,3 +160,32 @@ export function normalizeUrl(value: string) {
   }
   return `https://${url}`;
 }
+
+export function randomRGB() {
+  return (
+    '#' +
+    Math.floor(Math.random() * 0xffffff)
+      .toString(16)
+      .padStart(6, '0')
+  );
+}
+
+export function randomLightColor() {
+  // 保证每个通道在 128-255，颜色偏亮
+  const rand = () => Math.floor(Math.random() * 128 + 128);
+  return `rgb(${rand()}, ${rand()}, ${rand()})`;
+}
+
+export function randomDarkColor() {
+  // 偏暗色，适合做文字/背景
+  const rand = () => Math.floor(Math.random() * 128);
+  return `rgb(${rand()}, ${rand()}, ${rand()})`;
+}
+
+export function backgroundColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  const a = Math.random(); // 0 ~ 1
+  return { backgroundColor: `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})` };
+}

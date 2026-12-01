@@ -1,9 +1,9 @@
 @font-face {
   font-family: 'iconfont'; /* Project id 5241978 */
   src:
-    url('iconfont.woff2?t=1792770207649') format('woff2'),
-    url('iconfont.woff?t=1792770207649') format('woff'),
-    url('iconfont.ttf?t=1792770207649') format('truetype');
+    url('iconfont.woff2?t=1795872556946') format('woff2'),
+    url('iconfont.woff?t=1795872556946') format('woff'),
+    url('iconfont.ttf?t=1795872556946') format('truetype');
 }
 
 .iconfont {
@@ -12,6 +12,14 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-Machuichejian:before {
+  content: '\e65a';
+}
+
+.icon-jiahao1:before {
+  content: '\eaf3';
 }
 
 .icon-zhongyao:before {

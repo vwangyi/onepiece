@@ -82,9 +82,7 @@ const overlayStyle = computed(() => {
       top: '0',
       width: '100%',
       height: '100%',
-      clipPath: `polygon(${pts
-        .map(p => `${p.x.toFixed(2)}% ${p.y.toFixed(2)}%`)
-        .join(', ')})`,
+      clipPath: `polygon(${pts.map(p => `${p.x.toFixed(2)}% ${p.y.toFixed(2)}%`).join(', ')})`,
     };
   }
 

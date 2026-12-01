@@ -21,7 +21,7 @@ export const links = [
     key: 3,
     title: 'DeepSeek',
     link: 'https://chat.deepseek.com',
-    keywords: ['deepseek', '深度求索', 'ai'],
+    keywords: ['deepseek', '深度求索', 'ds'],
   },
   {
     key: 4,
@@ -153,7 +153,7 @@ export const links = [
     key: 25,
     title: 'Ant Design Vue',
     link: 'https://antdv.com/components/overview-cn',
-    keywords: ['antdv', 'ant design vue', '组件库'],
+    keywords: ['antd', 'antdv', 'ant design vue', '组件库'],
   },
   {
     key: 26,
@@ -232,6 +232,12 @@ export const links = [
     title: 'bilibili',
     link: 'https://www.bilibili.com',
     keywords: ['bilibili', 'b站', '视频'],
+  },
+  {
+    key: 40,
+    title: 'query',
+    link: 'https://tanstack.com.cn/query/latest/docs/framework/vue/quick-start',
+    keywords: ['query'],
   },
   {
     key: 41,

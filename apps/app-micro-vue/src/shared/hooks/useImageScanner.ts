@@ -391,9 +391,7 @@ export function useImageScanner() {
             [frame.data.buffer],
           );
         } catch (err) {
-          error.value = `巡边提交失败: ${
-            err instanceof Error ? err.message : String(err)
-          }`;
+          error.value = `巡边提交失败: ${err instanceof Error ? err.message : String(err)}`;
         }
       });
     };
@@ -536,9 +534,7 @@ export function useImageScanner() {
         );
       } catch (err) {
         processing.value = false;
-        error.value = `提交图像处理任务失败: ${
-          err instanceof Error ? err.message : String(err)
-        }`;
+        error.value = `提交图像处理任务失败: ${err instanceof Error ? err.message : String(err)}`;
       }
     });
   }
@@ -581,9 +577,7 @@ export function useImageScanner() {
         [small.data.buffer],
       );
     } catch (err) {
-      error.value = `边缘预览提交失败: ${
-        err instanceof Error ? err.message : String(err)
-      }`;
+      error.value = `边缘预览提交失败: ${err instanceof Error ? err.message : String(err)}`;
     }
   }
 
