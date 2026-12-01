@@ -245,4 +245,10 @@ export const links = [
     link: 'https://www.yuque.com/dashboard/collections',
     keywords: ['语雀', 'yuque', '文档'],
   },
+  {
+    key: 42,
+    title: '简历',
+    link: 'https://www.qmjianli.com',
+    keywords: ['简历', '全民', 'quanmin'],
+  },
 ];

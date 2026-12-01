@@ -3,7 +3,7 @@ import gSvg from './g-svg.svg';
 import NavBar from './NavBar.vue';
 import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
-import { onMounted } from 'vue';
+import { handleError, onMounted } from 'vue';
 import { setFavicon } from 'onepiece-utils';
 import { useSearchStore } from '@/pages/search/model/search';
 
@@ -14,17 +14,22 @@ onMounted(() => {
   setFavicon(gSvg);
   searchStore.updateLinks();
 });
+
+function handleEnter() {
+  searchStore.handleSearch(searchStore.keyword);
+  searchStore.updateKeyword('');
+}
 </script>
 
 <template>
   <div class="search">
-    <NavBar></NavBar>
-    <LogoSvg></LogoSvg>
+    <NavBar />
+    <LogoSvg />
     <SearchBox
       :keyword="searchStore.keyword"
       @update-keyword="v => searchStore.updateKeyword(v)"
-      @handle-enter="() => searchStore.handleSearch(searchStore.keyword)"
-    ></SearchBox>
+      @handle-enter="handleEnter"
+    />
   </div>
 </template>
 
