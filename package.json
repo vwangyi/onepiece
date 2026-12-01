@@ -6,8 +6,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "turbo:dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev",
-    "dev": "node ./scripts/dev-all.mjs",
+    "dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev",
+    "dev:all": "node ./scripts/dev-all.mjs",
     "vue:dev": "pnpm --filter app-micro-vue dev",
     "nest:dev": "pnpm --filter app-nest dev",
     "pkg:dev": "node ./scripts/dev.js",
