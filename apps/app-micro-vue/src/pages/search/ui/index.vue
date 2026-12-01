@@ -156,7 +156,11 @@ function handleEnter() {
 }
 .google-add {
   cursor: pointer;
+  opacity: 0.7;
   @extend %btn-base;
+}
+.google-add:hover .img {
+  background-color: #22242a;
 }
 .google-enter {
   @extend %btn-base;

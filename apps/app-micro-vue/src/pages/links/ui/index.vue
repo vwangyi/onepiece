@@ -1,53 +1,54 @@
 <script lang="ts" setup>
-import { computed, reactive, ref } from 'vue';
-import type { ComputedRef, Ref, UnwrapRef } from 'vue';
-import { CheckOutlined, EditOutlined } from '@ant-design/icons-vue';
-import { cloneDeep } from 'lodash-es';
-import { useLinkStore } from '../model/link';
+// import { computed, reactive, ref } from 'vue';
+// import type { ComputedRef, Ref, UnwrapRef } from 'vue';
+// import { CheckOutlined, EditOutlined } from '@ant-design/icons-vue';
+// import { cloneDeep } from 'lodash-es';
+// import { useLinkStore } from '../model/link';
 
-const linksStore = useLinkStore();
+// const linksStore = useLinkStore();
 
-interface DataItem {
-  key: string;
-  name: string;
-  age: number;
-  address: string;
-}
+// interface DataItem {
+//   key: string;
+//   name: string;
+//   age: number;
+//   address: string;
+// }
 
-const columns = computed(() => linksStore.linkColumns);
-const dataSource: ComputedRef<DataItem[]> = computed(() => linksStore.links);
+// const columns = computed(() => linksStore.linkColumns);
+// const dataSource: ComputedRef<DataItem[]> = computed(() => linksStore.links);
 
-const count = computed(() => dataSource.value.length + 1);
-const editableData: UnwrapRef<Record<string, DataItem>> = reactive({});
+// const count = computed(() => dataSource.value.length + 1);
+// const editableData: UnwrapRef<Record<string, DataItem>> = reactive({});
 
-const edit = (key: string) => {
-  editableData[key] = cloneDeep(
-    dataSource.value.filter(item => key === item.key)[0],
-  );
-};
-const save = (key: string) => {
-  Object.assign(
-    dataSource.value.filter(item => key === item.key)[0],
-    editableData[key],
-  );
-  delete editableData[key];
-};
+// const edit = (key: string) => {
+//   editableData[key] = cloneDeep(
+//     dataSource.value.filter(item => key === item.key)[0],
+//   );
+// };
+// const save = (key: string) => {
+//   Object.assign(
+//     dataSource.value.filter(item => key === item.key)[0],
+//     editableData[key],
+//   );
+//   delete editableData[key];
+// };
 
-const onDelete = (key: string) => {
-  dataSource.value = dataSource.value.filter(item => item.key !== key);
-};
-const handleAdd = () => {
-  const newData = {
-    key: `${count.value}`,
-    name: `Edward King ${count.value}`,
-    age: 32,
-    address: `London, Park Lane no. ${count.value}`,
-  };
-  dataSource.value.push(newData);
-};
+// const onDelete = (key: string) => {
+//   dataSource.value = dataSource.value.filter(item => item.key !== key);
+// };
+// const handleAdd = () => {
+//   const newData = {
+//     key: `${count.value}`,
+//     name: `Edward King ${count.value}`,
+//     age: 32,
+//     address: `London, Park Lane no. ${count.value}`,
+//   };
+//   dataSource.value.push(newData);
+// };
 </script>
 <template>
   <div class="links-table">
+    1231
     <!-- <a-button
       class="editable-add-btn"
       style="margin-bottom: 8px"
@@ -55,14 +56,14 @@ const handleAdd = () => {
     >
       添加
     </a-button> -->
-    <a-table
+    <!-- <a-table
       bordered
       :data-source="dataSource"
       :columns="columns"
     >
-      <template #bodyCell="scoped">{{ Object.keys(scoped) }}</template>
+      <template #bodyCell="scoped">{{ Object.keys(scoped) }}</template> -->
 
-      <!-- <template #bodyCell="{ column, text, record }">
+    <!-- <template #bodyCell="{ column, text, record }">
         <template v-if="false && column.dataIndex === 'name'">
           <div class="editable-cell">
             <div
@@ -100,7 +101,7 @@ const handleAdd = () => {
           </a-popconfirm>
         </template>
       </template> -->
-    </a-table>
+    <!-- </a-table> -->
   </div>
 </template>
 <style lang="scss" scoped>
