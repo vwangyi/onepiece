@@ -5,16 +5,11 @@ import {
   VueQueryDevtoolsPanel,
 } from '@tanstack/vue-query-devtools';
 
-const isOpen = ref(true);
 function setup() {
   return () => (
     <>
+      {/* <VueQueryDevtools /> */}
       <RouterView />
-      <VueQueryDevtools />
-      <button onClick={() => (isOpen.value = true)}>button</button>
-      {isOpen.value && (
-        <VueQueryDevtoolsPanel onClose={() => (isOpen.value = false)} />
-      )}
     </>
   );
 }
