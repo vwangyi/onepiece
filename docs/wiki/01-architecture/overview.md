@@ -14,7 +14,7 @@ TODO: 放置架构图（Excalidraw / drawio 截图）
 | ---------- | --------------------------------------------------- |
 | 微前端基座 | app-main-qiankun2（webpack，qiankun 注册/路由分发） |
 | 子应用     | app-micro-datav / app-micro-react / app-micro-vue   |
-| 后端       | app-nest（NestJS + TypeORM + MySQL + JWT）          |
+| 后端       | app-node-nest（NestJS + TypeORM + MySQL + JWT）     |
 | 共享层     | packages/*（utils、api、design、types…）            |
 
 ## 3. 关键决策记录（ADR）

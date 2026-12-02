@@ -23,7 +23,7 @@ pnpm install
 | ------------ | ------------------------------ | --------------------------------- |
 | 一键启动全部 | `pnpm dev`                     | scripts/dev-all.mjs，统一终端输出 |
 | 按应用启动   | `pnpm --filter <app-name> dev` | 见 02-apps 各文档                 |
-| 后端         | TODO                           | app-nest 数据库连接配置位置       |
+| 后端         | TODO                           | app-node-nest 数据库连接配置位置  |
 
 ## 4. 环境变量
 

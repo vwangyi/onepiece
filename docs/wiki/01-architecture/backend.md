@@ -1,4 +1,4 @@
-# 后端架构（app-nest）
+# 后端架构（app-node-nest）
 
 > 负责人: TODO | 最后更新: 2026-11-24
 
@@ -14,7 +14,7 @@ NestJS 11 + TypeORM 1.1 + MySQL + JWT (passport) + socket.io + winston 日志
 
 ## 3. 启动与调试
 
-- 启动命令：`pnpm --filter app-nest dev`
+- 启动命令：`pnpm --filter app-node-nest dev`
 - 数据库迁移：TODO
 - Swagger 地址：TODO
 

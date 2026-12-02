@@ -10,7 +10,7 @@
 | app-micro-datav   | qiankun 子应用（webpack） | [app-micro-datav.md](./app-micro-datav.md)     | `pnpm --filter app-micro-datav dev`   | 5020 |
 | app-micro-react   | React 子应用              | [app-micro-react.md](./app-micro-react.md)     | TODO                                  | TODO |
 | app-micro-vue     | Vue 主业务（FSD）         | [app-micro-vue.md](./app-micro-vue.md)         | TODO                                  | TODO |
-| app-nest          | NestJS 后端               | [app-nest.md](./app-nest.md)                   | TODO                                  | TODO |
+| app-node-nest     | NestJS 后端               | [app-node-nest.md](./app-node-nest.md)         | TODO                                  | TODO |
 | app-nuxt          | Nuxt 应用                 | [app-nuxt.md](./app-nuxt.md)                   | TODO                                  | TODO |
 
 ## 应用文档统一模板

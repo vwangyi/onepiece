@@ -516,7 +516,7 @@ importers:
 
   apps/app-micro-vue: {}
 
-  apps/app-nest:
+  apps/app-node-nest:
     devDependencies:
       '@types/express':
         specifier: ^5.0.0
