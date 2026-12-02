@@ -5,7 +5,7 @@ const microApps = [
   {
     name: 'datav-app',
     label: 'datav子应用',
-    entry: '//localhost:5020', // 子应用的入口地址
+    entry: '//localhost:1234', // 子应用的入口地址
     activeRule: '/datav', // 路由前缀
     defaultPath: '/datav/list', // 子应用的默认路由 完整路由
     container: '#subapp-viewport',

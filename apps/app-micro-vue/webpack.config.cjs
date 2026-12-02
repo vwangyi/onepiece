@@ -28,11 +28,20 @@ module.exports = (_, { mode }) => {
     entry: './src/app/main.ts',
     output: {
       path: path.resolve(__dirname, './dist'),
-      publicPath: '/',
       clean: true,
       chunkFilename: 'js/[name]_[chunkhash:8].chunk.js',
       assetModuleFilename: 'assets/[name]_[contenthash:8][ext][query]',
       filename: 'js/[name]_[contenthash:8].bundle.js',
+
+      publicPath: '/',
+      // qiankun 要求子应用产物以 UMD 形式把生命周期挂到 window 上，
+      // 否则主应用会报 You need to export lifecycle functions in xxx entry
+      library: {
+        type: 'umd', // 配合导出的钩子
+        name: pkg.name, // 建议必须和主应用 registerMicroApps 里的 name 保持一致
+      },
+      globalObject: 'window',
+      chunkLoadingGlobal: `webpackJsonp_${pkg.name}`,
     },
     module: {
       rules: [
@@ -154,6 +163,11 @@ module.exports = (_, { mode }) => {
       open: true,
       hot: true,
       historyApiFallback: true,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+      },
+      // 子应用运行在主应用的页面里，编译错误不要糊住整个主应用
+      client: { overlay: false },
 
       proxy: [
         {

@@ -6,6 +6,14 @@
  * 4. 静态资源模块（webpack asset modules）
  */
 
+declare global {
+  interface Window {
+    __POWERED_BY_QIANKUN__?: boolean;
+    __INJECTED_PUBLIC_PATH_BY_QIANKUN__?: string;
+  }
+  declare let __webpack_public_path__: string;
+}
+export {};
 /* ---------------- 1. Vue SFC ---------------- */
 declare module '*.vue' {
   import type { DefineComponent } from 'vue';
