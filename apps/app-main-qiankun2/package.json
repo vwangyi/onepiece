@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx webpack serve",
-    "build": "npx webpack"
+    "dev": "npx webpack serve --mode development",
+    "build": "npx webpack --mode production"
   },
   "keywords": [],
   "author": "",

@@ -18,7 +18,7 @@ module.exports = (_, { mode }) => {
   const isDev = process.env.NODE_ENV === 'development';
 
   return {
-    mode,
+    mode: isDev ? 'development' : 'production',
     devtool: isDev ? false : 'source-map',
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.vue', '.scss', '.css'],
