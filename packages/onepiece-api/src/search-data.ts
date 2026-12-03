@@ -251,4 +251,10 @@ export const links = [
     link: 'https://www.qmjianli.com',
     keywords: ['简历', '全民', 'quanmin'],
   },
+  {
+    key: 43,
+    title: 'turbo',
+    link: 'https://turborepo.dev/docs/getting-started',
+    keywords: ['turbo', 'turborepo', '涡轮增压'],
+  },
 ];
