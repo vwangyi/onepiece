@@ -7,7 +7,7 @@
 ```
 onepiece/
 ├── apps/                    # 业务应用（每个目录独立 package）
-│   ├── app-main-qiankun2/   # qiankun 主应用（webpack）
+│   ├── app-main-qiankun/   # qiankun 主应用（webpack）
 │   ├── app-micro-sub-vue/     # sub-vue 子应用（webpack）
 │   ├── app-micro-react/     # React 子应用
 │   ├── app-micro-vue/       # Vue 主业务应用（FSD 架构）

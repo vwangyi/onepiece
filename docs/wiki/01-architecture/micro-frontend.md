@@ -6,7 +6,7 @@
 
 | 应用              | 角色              | 端口 | activeRule | 产物形态                      |
 | ----------------- | ----------------- | ---- | ---------- | ----------------------------- |
-| app-main-qiankun2 | 主应用（webpack） | 4000 | —          | 基座                          |
+| app-main-qiankun  | 主应用（webpack） | 4000 | —          | 基座                          |
 | app-micro-sub-vue | 子应用（webpack） | 5020 | `/sub-vue` | UMD（library: app-micro-vue） |
 | app-micro-react   | 子应用            | TODO | TODO       | TODO                          |
 | app-micro-vue     | 子应用            | TODO | TODO       | TODO                          |

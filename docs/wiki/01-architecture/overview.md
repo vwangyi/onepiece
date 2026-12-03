@@ -12,7 +12,7 @@ TODO: 放置架构图（Excalidraw / drawio 截图）
 
 | 层         | 内容                                                |
 | ---------- | --------------------------------------------------- |
-| 微前端基座 | app-main-qiankun2（webpack，qiankun 注册/路由分发） |
+| 微前端基座 | app-main-qiankun（webpack，qiankun 注册/路由分发）  |
 | 子应用     | app-micro-sub-vue / app-micro-react / app-micro-vue |
 | 后端       | app-node-nest（NestJS + TypeORM + MySQL + JWT）     |
 | 共享层     | packages/*（utils、api、design、types…）            |

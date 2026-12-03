@@ -6,7 +6,7 @@
 
 | 应用              | 类型                      | 文档                                           | 启动命令                              | 端口 |
 | ----------------- | ------------------------- | ---------------------------------------------- | ------------------------------------- | ---- |
-| app-main-qiankun2 | qiankun 主应用（webpack） | [app-main-qiankun2.md](./app-main-qiankun2.md) | `pnpm --filter app-main-qiankun2 dev` | 4000 |
+| app-main-qiankun  | qiankun 主应用（webpack） | [app-main-qiankun.md](./app-main-qiankun.md)   | `pnpm --filter app-main-qiankun dev`  | 4000 |
 | app-micro-sub-vue | qiankun 子应用（webpack） | [app-micro-sub-vue.md](./app-micro-sub-vue.md) | `pnpm --filter app-micro-sub-vue dev` | 5020 |
 | app-micro-react   | React 子应用              | [app-micro-react.md](./app-micro-react.md)     | TODO                                  | TODO |
 | app-micro-vue     | Vue 主业务（FSD）         | [app-micro-vue.md](./app-micro-vue.md)         | TODO                                  | TODO |

@@ -44,6 +44,46 @@ JavaS
 qiankun 主应用采用 webpack
 子应用 可以 webpack 和 vite
 
+## single spa 是什么
+
+## JS沙箱是什么
+
+js 隔离全局变量
+
+## 样式隔离
+
+给子应用加 作用域
+
+## 资源预加载
+
+## 应用通信
+
+##
+
+乾坤不兼容vite是 因为乾坤的 沙箱和html entry 模块加载机制 都是传统js旧版js iife 设计的 而 vite是新版的esm模块
+
+1. 拿到 子应用的 index.html 解析出 script标签 通过fetch拿到js 再通过 eval(new Function()) 包裹在沙箱函数中执行。
+   vite是 通过 script 的 type=model 直接拿到脚本，直接esm模块加载js，大量的import依赖链，还有hmr
+
+   webpack 打包后 没有 import export
+   vite打包后 有import export
+
+2. 乾坤的沙箱会掐断vite的HMR， hmr会依赖window上的全局对象 乾坤的沙箱会开启js沙箱 隔离全局变量，导致 乾坤和vite不兼容。
+
+3. 乾坤的样式隔离 对vite的 css注入有影响：
+   1. 严格模式 shadow dom vite动态插入的style 可能不在shadow dom内容导致样式丢失
+   2. 作用域改写：HMR 会创建新的style替换旧的 qiankun可能处理css的时候做了额外包装
+
+4. publicPath资源路径问题。 vite没有 **webpack_public_path** 变量 vite是通过 import.meta.url 实现的
+
+5. 生命周期钩子函数 不方便引用 。webpack是通过umd挂载到window上。但vite是直接跑esm
+
+总结 乾坤里面用vite 非常不推荐 非常不好用
+
+## html entry
+
+html entry是注册自子应用的网址都是返回index.html
+
 ## 问题
 
 子应用的 相对路径 基于主应用域名查找 报 404 如何解决

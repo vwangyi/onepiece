@@ -45,5 +45,5 @@ catalog:
   chalk: ^4.1.2 # nest 后端 + onepiece-cli 共用
   dexie: ^4.4.4
   socket.io-client: ^4.8.3
-  qiankun: ^2.10.16
+  qiankun: 3.0.0-rc.22
   '@techstark/opencv-js': 5.0.0-release.1

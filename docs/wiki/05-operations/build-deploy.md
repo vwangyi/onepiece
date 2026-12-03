@@ -6,7 +6,7 @@
 
 | 应用              | 命令                                    | 产物  | 部署方式         |
 | ----------------- | --------------------------------------- | ----- | ---------------- |
-| app-main-qiankun2 | `pnpm --filter app-main-qiankun2 build` | dist/ | TODO             |
+| app-main-qiankun  | `pnpm --filter app-main-qiankun build`  | dist/ | TODO             |
 | app-micro-sub-vue | `pnpm --filter app-micro-sub-vue build` | dist/ | TODO             |
 | app-node-nest     | TODO                                    | TODO  | TODO             |
 | packages          | TODO                                    | TODO  | TODO（npm 发布） |

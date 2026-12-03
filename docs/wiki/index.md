@@ -7,7 +7,7 @@
 | ------------------ | ---------------------------------- | -------------------------------------------------------------- |
 | 00-getting-started | 环境搭建、目录结构、常用命令       | [environment-setup](./00-getting-started/environment-setup.md) |
 | 01-architecture    | 总体架构、微前端、后端             | [overview](./01-architecture/overview.md)                      |
-| 02-apps            | 每个应用一份说明（职责/启动/部署） | [app-main-qiankun2](./02-apps/app-main-qiankun2.md)            |
+| 02-apps            | 每个应用一份说明（职责/启动/部署） | [app-main-qiankun](./02-apps/app-main-qiankun.md)              |
 | 03-packages        | 共享包清单与新增包流程             | [overview](./03-packages/overview.md)                          |
 | 04-development     | 编码规范、Git 工作流、测试         | [coding-standards](./04-development/coding-standards.md)       |
 | 05-operations      | 构建、部署、故障排查               | [build-deploy](./05-operations/build-deploy.md)                |
