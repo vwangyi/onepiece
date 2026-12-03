@@ -6,6 +6,10 @@ import type { RouteRecordRaw } from 'vue-router';
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
+    redirect: '/list',
+  },
+  {
+    path: '/list',
     name: 'Search',
     component: () => import('@/pages/search'),
   },
@@ -39,5 +43,12 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 });
+
+export function createSubVueRouter(history = createWebHistory('/sub-vue')) {
+  return createRouter({
+    history,
+    routes,
+  });
+}
 
 export default router;

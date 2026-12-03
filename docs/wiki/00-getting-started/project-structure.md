@@ -8,10 +8,10 @@
 onepiece/
 ├── apps/                    # 业务应用（每个目录独立 package）
 │   ├── app-main-qiankun2/   # qiankun 主应用（webpack）
-│   ├── app-micro-datav/     # datav 子应用（webpack）
+│   ├── app-micro-sub-vue/     # sub-vue 子应用（webpack）
 │   ├── app-micro-react/     # React 子应用
 │   ├── app-micro-vue/       # Vue 主业务应用（FSD 架构）
-│   ├── app-nest/            # NestJS 后端服务
+│   ├── app-node-nest/            # NestJS 后端服务
 │   └── app-nuxt/            # Nuxt 应用
 ├── packages/                # 跨应用共享包（workspace:*）
 │   ├── onepiece-utils/      # 工具库

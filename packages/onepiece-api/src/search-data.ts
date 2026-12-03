@@ -245,4 +245,22 @@ export const links = [
     link: 'https://www.yuque.com/dashboard/collections',
     keywords: ['语雀', 'yuque', '文档'],
   },
+  {
+    key: 42,
+    title: '简历',
+    link: 'https://www.qmjianli.com',
+    keywords: ['简历', '全民', 'quanmin'],
+  },
+  {
+    key: 43,
+    title: 'turbo',
+    link: 'https://turborepo.dev/docs/getting-started',
+    keywords: ['turbo', 'turborepo', '涡轮增压'],
+  },
+  {
+    key: 44,
+    title: 'qiankun',
+    link: 'https://qiankun.umijs.org/zh/guide/',
+    keywords: ['qiankun', '乾坤'],
+  },
 ];

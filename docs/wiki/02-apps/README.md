@@ -7,10 +7,10 @@
 | 应用              | 类型                      | 文档                                           | 启动命令                              | 端口 |
 | ----------------- | ------------------------- | ---------------------------------------------- | ------------------------------------- | ---- |
 | app-main-qiankun2 | qiankun 主应用（webpack） | [app-main-qiankun2.md](./app-main-qiankun2.md) | `pnpm --filter app-main-qiankun2 dev` | 4000 |
-| app-micro-datav   | qiankun 子应用（webpack） | [app-micro-datav.md](./app-micro-datav.md)     | `pnpm --filter app-micro-datav dev`   | 5020 |
+| app-micro-sub-vue | qiankun 子应用（webpack） | [app-micro-sub-vue.md](./app-micro-sub-vue.md) | `pnpm --filter app-micro-sub-vue dev` | 5020 |
 | app-micro-react   | React 子应用              | [app-micro-react.md](./app-micro-react.md)     | TODO                                  | TODO |
 | app-micro-vue     | Vue 主业务（FSD）         | [app-micro-vue.md](./app-micro-vue.md)         | TODO                                  | TODO |
-| app-nest          | NestJS 后端               | [app-nest.md](./app-nest.md)                   | TODO                                  | TODO |
+| app-node-nest     | NestJS 后端               | [app-node-nest.md](./app-node-nest.md)         | TODO                                  | TODO |
 | app-nuxt          | Nuxt 应用                 | [app-nuxt.md](./app-nuxt.md)                   | TODO                                  | TODO |
 
 ## 应用文档统一模板

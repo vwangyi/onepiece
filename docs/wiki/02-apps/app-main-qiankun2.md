@@ -19,13 +19,13 @@ pnpm --filter app-main-qiankun2 dev   # http://localhost:4000
 
 ## 4. 关键文件
 
-| 文件                          | 作用                                                            |
-| ----------------------------- | --------------------------------------------------------------- |
-| `src/app/micro-apps.js`       | 子应用清单、registerMicroApps、start                            |
-| `src/app/main.js`             | 启动时序：mount → nextTick → setupQiankun                       |
-| `src/app/router/index.js`     | `/` 首页、`/datav/:pathMatch(.*)*` 子应用路由、catch-all 重定向 |
-| `src/pages/home/ui/index.vue` | `#subapp-viewport` 容器所在页                                   |
-| `webpack.config.cjs`          | devServer 4000、historyApiFallback、CORS                        |
+| 文件                          | 作用                                                              |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `src/app/micro-apps.js`       | 子应用清单、registerMicroApps、start                              |
+| `src/app/main.js`             | 启动时序：mount → nextTick → setupQiankun                         |
+| `src/app/router/index.js`     | `/` 首页、`/sub-vue/:pathMatch(.*)*` 子应用路由、catch-all 重定向 |
+| `src/pages/home/ui/index.vue` | `#subapp-viewport` 容器所在页                                     |
+| `webpack.config.cjs`          | devServer 4000、historyApiFallback、CORS                          |
 
 ## 5. 已知问题 / TODO
 

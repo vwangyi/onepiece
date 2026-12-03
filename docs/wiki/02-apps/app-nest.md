@@ -1,4 +1,4 @@
-# app-nest（后端服务）
+# app-node-nest（后端服务）
 
 > 负责人: TODO | 最后更新: 2026-11-24
 > 架构与模块设计统一写在 [01-architecture/backend.md](../01-architecture/backend.md)，本页只放应用级信息。

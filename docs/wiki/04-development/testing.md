@@ -6,7 +6,7 @@
 
 - Vitest 4（根 package.json `pnpm test`）
 - @vitest/browser + vitest-browser-vue（浏览器模式）
-- app-nest 使用 jest + supertest
+- app-node-nest 使用 jest + supertest
 
 ## 2. 运行
 

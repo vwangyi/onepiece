@@ -1,5 +1,6 @@
 accum
 antdv
+axios
 bilibili
 chunkhash
 codewy
@@ -7,14 +8,15 @@ corejs
 cssinjs
 CURDATE
 danxuan
-danxuankuang
-datav
-Datav
+danxuankuang 
 ddepth
 deepseek
 denoise
+dexie
+dompurify
 dtype
 duckduckgo
+echarts
 edcf
 elpis
 Emscripten
@@ -56,8 +58,10 @@ pinia
 playsinline
 popconfirm
 PoweroffOutlined
+prismjs
 qiankun
 quanbu
+quanmin
 quxiao
 RAII
 reactjs
@@ -65,6 +69,7 @@ renwuyanqi
 RETR
 rili
 rtype
+scroller
 Secre
 segmentless
 Segoe
@@ -81,6 +86,7 @@ subapp
 svggeshi
 Tahoma
 taiyang
+tanstack
 techstark
 teris
 tinyint
@@ -91,8 +97,10 @@ tuichu
 unsharp
 uuidv
 varchat
+vditor
 Verdana
 VITE
+vueuse
 vwangyi
 wangeditor
 WANGYI

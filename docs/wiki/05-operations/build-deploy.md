@@ -7,8 +7,8 @@
 | 应用              | 命令                                    | 产物  | 部署方式         |
 | ----------------- | --------------------------------------- | ----- | ---------------- |
 | app-main-qiankun2 | `pnpm --filter app-main-qiankun2 build` | dist/ | TODO             |
-| app-micro-datav   | `pnpm --filter app-micro-datav build`   | dist/ | TODO             |
-| app-nest          | TODO                                    | TODO  | TODO             |
+| app-micro-sub-vue | `pnpm --filter app-micro-sub-vue build` | dist/ | TODO             |
+| app-node-nest     | TODO                                    | TODO  | TODO             |
 | packages          | TODO                                    | TODO  | TODO（npm 发布） |
 
 ## 2. 环境矩阵
