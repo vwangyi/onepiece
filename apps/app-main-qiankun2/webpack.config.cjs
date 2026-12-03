@@ -18,6 +18,7 @@ module.exports = (_, { mode }) => {
     },
     devServer: {
       port: 4000,
+      open: true,
       historyApiFallback: true,
       headers: {
         'Access-Control-Allow-Origin': '*',

@@ -160,7 +160,7 @@ module.exports = (_, { mode }) => {
     ].filter(Boolean),
     devServer: {
       port: Number(process.env.PORT),
-      open: true,
+      // open: true,
       hot: true,
       historyApiFallback: true,
       headers: {
