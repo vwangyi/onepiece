@@ -8,9 +8,7 @@ corejs
 cssinjs
 CURDATE
 danxuan
-danxuankuang
-datav
-Datav
+danxuankuang 
 ddepth
 deepseek
 denoise

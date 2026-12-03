@@ -25,7 +25,7 @@ redis
 1. cookie （客户端）
 2. localStorage/sessionStorage （客户端）
 3. session （服务端）
-   4.jwt token （服务端）
+4. jwt token （服务端）
 
 客户端不安全 js可以直接操作cookie和web storage
 

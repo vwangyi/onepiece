@@ -2,15 +2,13 @@ import './public-path';
 import { createApp } from 'vue';
 import type { Plugin, App as AppType } from 'vue';
 import { createWebHistory } from 'vue-router';
-import { createDatavRouter } from './router';
+import { createSubVueRouter } from './router';
 import { createPinia } from 'pinia';
 import App from './App';
-// import router from './router';
 import Antd from 'ant-design-vue';
 import './styles/index.css';
 import './iconfont/iconfont.css';
 import { VueQueryPlugin } from '@tanstack/vue-query';
-// const app: AppType = createApp(App);
 
 let app: AppType | null = null;
 let router = null;
@@ -34,8 +32,8 @@ async function render(props?: RenderProps) {
   if (!mountNode) {
     throw new Error('[app-micro-vue] 挂载容器 #app 不存在');
   }
-  router = createDatavRouter(createWebHistory('/datav'));
-  router.afterEach(to => (document.title = `子应用`));
+  router = createSubVueRouter(createWebHistory('/sub-vue'));
+  router.afterEach(() => (document.title = `子应用`));
   app = createApp(App);
   app.use(router);
 

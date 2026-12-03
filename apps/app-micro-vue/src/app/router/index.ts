@@ -44,7 +44,7 @@ const router = createRouter({
   routes,
 });
 
-export function createDatavRouter(history = createWebHistory('/datav')) {
+export function createSubVueRouter(history = createWebHistory('/sub-vue')) {
   return createRouter({
     history,
     routes,

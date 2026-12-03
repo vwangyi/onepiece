@@ -18,7 +18,7 @@ module.exports = (_, { mode }) => {
     },
     devServer: {
       port: 4000,
-      open: true,
+      // open: true,
       historyApiFallback: true,
       headers: {
         'Access-Control-Allow-Origin': '*',
@@ -33,6 +33,13 @@ module.exports = (_, { mode }) => {
         {
           test: /\.css$/,
           use: ['style-loader', 'css-loader'],
+        },
+        {
+          test: /\.(png|jpg|jpeg|gif|svg|webp)$/i,
+          type: 'asset', // 用内置asset 处理图片
+          // 10kb  单位是b  字节byte  乘1024 转 kb了
+          parser: { dataUrlCondition: { maxSize: 10 * 1024 } },
+          generator: { filename: 'img/[name]_[contenthash:8][ext][query]' },
         },
       ],
     },

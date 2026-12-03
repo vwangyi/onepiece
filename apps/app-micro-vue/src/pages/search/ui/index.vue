@@ -1,17 +1,14 @@
 <script setup lang="ts">
-import gSvg from './g-svg.svg';
 import NavBar from './NavBar.vue';
 import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
 import { handleError, onMounted } from 'vue';
-import { setFavicon } from 'onepiece-utils';
 import { useSearchStore } from '@/pages/search/model/search';
 
 const searchStore = useSearchStore();
 
 onMounted(() => {
   document.title = 'Google';
-  setFavicon(gSvg);
   searchStore.updateLinks();
 });
 

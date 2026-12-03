@@ -16,7 +16,7 @@
 
 ### [2026-11-13] 子应用加载失败：You need to export lifecycle functions
 
-- 现象：主应用访问 `/datav/list`，容器内只有空 `#app`，控制台
+- 现象：主应用访问 `/sub-vue/list`，容器内只有空 `#app`，控制台
   `application 'app-micro-vue' died in status LOADING_SOURCE_CODE`
 - 根因：子应用 webpack `output` 未配置 UMD library，生命周期导出被丢弃
 - 解决：`library: { name: 'app-micro-vue', type: 'umd' }`，name 与主应用 `registerMicroApps` 一致
@@ -25,7 +25,7 @@
 ### [2026-11-13] 子应用挂载成功但白屏
 
 - 现象：`[VUE_ROUTER_R0004] No match found for location with path "/"`
-- 根因：子应用只有 `/datav/list` 一条路由且无 `/` 重定向
+- 根因：子应用只有 `/sub-vue/list` 一条路由且无 `/` 重定向
 - 解决：router 增加 `/` 与 catch-all 重定向
 
 ### [2026-11-13] 端口 5020 被占用，webpack-dev-server 起不来

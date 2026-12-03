@@ -3,12 +3,13 @@ import { createWebHistory, createRouter } from 'vue-router';
 const routes = [
   { path: '/', component: () => import('@/pages/home') },
   {
-    path: '/datav/:pathMatch(.*)*',
+    path: '/sub-vue/:pathMatch(.*)*',
     component: () => import('@/pages/home'),
     meta: {
-      appName: 'datav',
+      appName: 'sub-vue',
     },
   },
+  // 兜底处理
   {
     path: '/:pathMatch(.*)*',
     redirect: '/',

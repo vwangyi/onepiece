@@ -257,4 +257,10 @@ export const links = [
     link: 'https://turborepo.dev/docs/getting-started',
     keywords: ['turbo', 'turborepo', '涡轮增压'],
   },
+  {
+    key: 44,
+    title: 'qiankun',
+    link: 'https://qiankun.umijs.org/zh/guide/',
+    keywords: ['qiankun', '乾坤'],
+  },
 ];

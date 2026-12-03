@@ -108,11 +108,21 @@ module.exports = (_, { mode }) => {
           parser: { dataUrlCondition: { maxSize: 10 * 1024 } },
           generator: { filename: 'img/[name]_[contenthash:8][ext][query]' },
         },
+
+        /**
+         * 用asset/inline 是把字体文件转成 base64 内联到 js 里，减少http请求
+         * 同时解决了 qiankun环境下 iconfont.css 里引用的字体文件路径问题
+         * 而用 asset/resource 是把字体文件原封不动输出到 dist/font 里，qiankun环境下会找不到
+         */
         {
           test: /\.(woff2?|eot|ttf|otf)(\?.+)?$/, // 匹配字体文件
-          type: 'asset/resource', // 用内置asset/resource 处理字体
-          generator: { filename: 'font/[contenthash][ext][query]' },
+          type: 'asset/inline',
         },
+        // {
+        //   test: /\.(woff2?|eot|ttf|otf)(\?.+)?$/, // 匹配字体文件
+        //   type: 'asset/resource', // 用内置asset/resource 处理字体
+        //   generator: { filename: 'font/[contenthash][ext][query]' },
+        // },
         {
           test: /\.(mp4|webm|ogg|mp3|wav|flac|aac)(\?.+)?$/,
           type: 'asset/resource', // 视频或其他 原封不动的输出到指定地方 都放 assets

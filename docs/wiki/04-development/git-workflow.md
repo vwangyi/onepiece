@@ -13,7 +13,7 @@
 
 - 使用 `pnpm commit` 交互式提交
 - 类型：feat / fix / docs / style / refactor / perf / test / build / ci / chore
-- scope：应用或包名，如 `feat(app-micro-datav): xxx`
+- scope：应用或包名，如 `feat(app-micro-sub-vue): xxx`
 
 ## 3. 钩子
 
