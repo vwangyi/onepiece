@@ -1,5 +1,6 @@
 accum
 antdv
+axios
 bilibili
 chunkhash
 codewy
@@ -13,8 +14,11 @@ Datav
 ddepth
 deepseek
 denoise
+dexie
+dompurify
 dtype
 duckduckgo
+echarts
 edcf
 elpis
 Emscripten
@@ -56,6 +60,7 @@ pinia
 playsinline
 popconfirm
 PoweroffOutlined
+prismjs
 qiankun
 quanbu
 quanmin
@@ -66,6 +71,7 @@ renwuyanqi
 RETR
 rili
 rtype
+scroller
 Secre
 segmentless
 Segoe
@@ -82,6 +88,7 @@ subapp
 svggeshi
 Tahoma
 taiyang
+tanstack
 techstark
 teris
 tinyint
@@ -92,8 +99,10 @@ tuichu
 unsharp
 uuidv
 varchat
+vditor
 Verdana
 VITE
+vueuse
 vwangyi
 wangeditor
 WANGYI

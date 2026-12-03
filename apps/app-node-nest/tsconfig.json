@@ -7,6 +7,11 @@
     // NestJS 需要由 tsc 实际产出 .js 文件，必须关闭
     "noEmit": false,
 
+    // 覆盖根 tsconfig 的 typeRoots：TS 中 extends 的相对路径按"声明它的文件"解析，
+    // 继承来的 ./node_modules/@types 会指向仓库根目录。@types/jest、@types/multer
+    // 等已移到本包 devDependencies，必须指向本包自己的 node_modules/@types
+    "typeRoots": ["./node_modules/@types"],
+
     "removeComments": true,
     // 表示当前源码在 ./src里面
     "rootDir": "./src",
