@@ -8,7 +8,7 @@ corejs
 cssinjs
 CURDATE
 danxuan
-danxuankuang 
+danxuankuang
 ddepth
 deepseek
 denoise
@@ -60,6 +60,7 @@ popconfirm
 PoweroffOutlined
 prismjs
 qiankun
+qiankunjs
 quanbu
 quanmin
 quxiao

@@ -21,7 +21,7 @@ export function getMicroApps() {
 export function setupQiankun() {
   if (started) return;
 
-  const container = document.getElementById('#subapp-viewport');
+  const container = document.getElementById('subapp-viewport');
   if (!container) {
     return new Error('容器元素尚未渲染');
   }

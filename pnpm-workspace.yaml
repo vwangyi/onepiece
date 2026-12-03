@@ -1,49 +1,36 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
-  # - 'docs'
-  - '!**/demo/**' # 排除 **/demo/** 这个包
+  - apps/*
+  - packages/*
+  - '!**/demo/**'
 
-# pnpm --filter 子项目名 add 包名 --save-catalog   #给子包安装某个包 版本号采用Catalog的版本号
-# 统一版本目录：所有子项目用 "catalog:" 引用下面的包，
-# 版本号只在这里维护一份，升级时改这一处即可。
-# 某个包需要独立版本时，在自己的 package.json 里写死版本号覆盖。
 catalog:
-  # 注意：vue / lodash-es 使用本地 file: tgz 安装，catalog 暂不支持 file 协议，
-  # 因此这两个包在根与子项目中各自写 file: 路径（版本以 tarball 文件名为准）。
-  # vue 生态核心
-  vue-router: ^5.2.0
-  pinia: ^4.0.2
-  pinia-plugin-persistedstate: ^4.7.1
-  # UI 组件库
-  ant-design-vue: ~4.2.6
   '@ant-design/icons-vue': ^7.0.1
-  # 网络 / 状态
-  axios: ^1.13.2
+  '@qiankunjs/bundler-plugin': 0.0.1-rc.2
   '@tanstack/vue-query': ^5.108.4
   '@tanstack/vue-query-devtools': ^6.4.7
+  '@techstark/opencv-js': 5.0.0-release.1
   '@vueuse/core': ^14.3.0
-  # 可视化
-  echarts: ^6.0.0
-  vue-echarts: ^8.0.1
-  vue-virtual-scroller: ^3.0.4
-  # 工具库
-  dayjs: ^1.11.23
-  lodash: ^4.18.1
-  zod: ^4.6.7
-  spark-md5: ^3.0.2
-  # 编辑器 / 富文本
   '@wangeditor/editor': ^5.1.23
   '@wangeditor/editor-for-vue': ^5.1.12
   '@wangeditor/plugin-md': ^1.0.0
-  vditor: ^3.11.2
-  dompurify: ^3.3.1
-  highlight.js: ^11.11.1
-  marked: ^17.0.1
-  prismjs: ^1.30.0
-  # 其他运行时
-  chalk: ^4.1.2 # nest 后端 + onepiece-cli 共用
+  ant-design-vue: ~4.2.6
+  axios: ^1.13.2
+  chalk: ^4.1.2
+  dayjs: ^1.11.23
   dexie: ^4.4.4
-  socket.io-client: ^4.8.3
+  dompurify: ^3.3.1
+  echarts: ^6.0.0
+  highlight.js: ^11.11.1
+  lodash: ^4.18.1
+  marked: ^17.0.1
+  pinia: ^4.0.2
+  pinia-plugin-persistedstate: ^4.7.1
+  prismjs: ^1.30.0
   qiankun: 3.0.0-rc.22
-  '@techstark/opencv-js': 5.0.0-release.1
+  socket.io-client: ^4.8.3
+  spark-md5: ^3.0.2
+  vditor: ^3.11.2
+  vue-echarts: ^8.0.1
+  vue-router: ^5.2.0
+  vue-virtual-scroller: ^3.0.4
+  zod: ^4.6.7
