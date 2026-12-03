@@ -3,7 +3,7 @@ import { registerMicroApps, start } from 'qiankun';
 let started = false; // 是否启动乾坤的标识
 const microApps = [
   {
-    name: 'datav-app',
+    name: 'app-micro-vue',
     label: 'datav子应用',
     entry: '//localhost:1234', // 子应用的入口地址
     activeRule: '/datav', // 路由前缀

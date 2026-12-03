@@ -32,7 +32,7 @@ async function render(props?: RenderProps) {
     mountNode = document.querySelector('#app');
   }
   if (!mountNode) {
-    throw new Error('[datav-app] 挂载容器 #app 不存在');
+    throw new Error('[app-micro-vue] 挂载容器 #app 不存在');
   }
   router = createDatavRouter(createWebHistory('/datav'));
   router.afterEach(to => (document.title = `子应用`));
@@ -54,7 +54,7 @@ if (!window.__POWERED_BY_QIANKUN__) {
 }
 
 export async function bootstrap() {
-  console.info('[datav-app] bootstrap');
+  console.info('[app-micro-vue] bootstrap');
 }
 
 export async function mount(props: QiankunMountProps) {

@@ -461,34 +461,6 @@ importers:
         specifier: ^5.2.7
         version: 5.2.7(webpack-cli@6.0.1)(webpack@5.111.1)
 
-  apps/app-micro-datav:
-    dependencies:
-      qiankun:
-        specifier: ^2.10.16
-        version: 2.10.16
-    devDependencies:
-      babel-loader:
-        specifier: ^10.1.1
-        version: 10.1.1(@babel/core@7.29.7)(webpack@5.111.1)
-      fork-ts-checker-webpack-plugin:
-        specifier: ^9.1.0
-        version: 9.1.0(typescript@5.9.3)(webpack@5.111.1)
-      html-webpack-plugin:
-        specifier: ^5.6.8
-        version: 5.6.8(webpack@5.111.1)
-      vue-loader:
-        specifier: ^17.4.2
-        version: 17.4.2(@vue/compiler-sfc@3.5.45)(vue@file:node_packages/vue-3.5.42.tgz(typescript@5.9.3))(webpack@5.111.1)
-      webpack:
-        specifier: ^5.111.1
-        version: 5.111.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(webpack-cli@6.0.1)
-      webpack-cli:
-        specifier: ^6.0.1
-        version: 6.0.1(webpack-bundle-analyzer@5.4.3)(webpack-dev-server@5.2.7)(webpack@5.111.1)
-      webpack-dev-server:
-        specifier: ^5.2.7
-        version: 5.2.7(webpack-cli@6.0.1)(webpack@5.111.1)
-
   apps/app-micro-react:
     dependencies:
       react:
@@ -19416,7 +19388,7 @@ snapshots:
       picomatch: 4.0.5
       source-map: 0.7.6
       typescript: 5.9.3
-      webpack: 5.111.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(webpack-cli@6.0.1)
+      webpack: 5.111.1(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(webpack-cli@7.3.1)
     optionalDependencies:
       loader-utils: 3.3.1
 

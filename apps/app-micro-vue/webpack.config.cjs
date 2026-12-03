@@ -34,13 +34,14 @@ module.exports = (_, { mode }) => {
       filename: 'js/[name]_[contenthash:8].bundle.js',
 
       publicPath: '/',
+      globalObject: 'window',
       // qiankun 要求子应用产物以 UMD 形式把生命周期挂到 window 上，
       // 否则主应用会报 You need to export lifecycle functions in xxx entry
       library: {
         type: 'umd', // 配合导出的钩子
-        name: pkg.name, // 建议必须和主应用 registerMicroApps 里的 name 保持一致
+        name: pkg.name, // 必须和主应用 registerMicroApps 里的 name 保持一致（micro-apps.js 中注册名为 app-micro-vue）
       },
-      globalObject: 'window',
+      libraryTarget: 'umd',
       chunkLoadingGlobal: `webpackJsonp_${pkg.name}`,
     },
     module: {

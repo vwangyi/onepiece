@@ -3,48 +3,30 @@
   "tasks": {
     "//#pkg:build": {
       "cache": false,
-      "outputs": [],
-      "passThroughEnv": [
-        "*"
-      ]
+      "passThroughEnv": ["*"]
     },
     "//#nest:dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": [
-        "*"
-      ]
+      "passThroughEnv": ["*"]
     },
     "//#pkg:dev": {
       "cache": false,
       "persistent": true,
-      "dependsOn": [
-        "//#pkg:build"
-      ],
-      "passThroughEnv": [
-        "*"
-      ]
+      "dependsOn": ["//#pkg:build"],
+      "passThroughEnv": ["*"]
     },
     "//#vue:dev": {
       "cache": false,
       "persistent": true,
-      "dependsOn": [
-        "//#pkg:build"
-      ],
-      "passThroughEnv": [
-        "*"
-      ]
+      "dependsOn": ["//#pkg:build"],
+      "passThroughEnv": ["*"]
     },
     "//#qiankun:dev": {
       "cache": false,
       "persistent": true,
-      "dependsOn": [
-        "//#pkg:build",
-        "//#vue:build"
-      ],
-      "passThroughEnv": [
-        "*"
-      ]
+      "dependsOn": ["//#pkg:build"],
+      "passThroughEnv": ["*"]
     }
   }
 }

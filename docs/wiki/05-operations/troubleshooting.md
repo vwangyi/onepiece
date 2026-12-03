@@ -17,9 +17,9 @@
 ### [2026-11-13] 子应用加载失败：You need to export lifecycle functions
 
 - 现象：主应用访问 `/datav/list`，容器内只有空 `#app`，控制台
-  `application 'datav-app' died in status LOADING_SOURCE_CODE`
+  `application 'app-micro-vue' died in status LOADING_SOURCE_CODE`
 - 根因：子应用 webpack `output` 未配置 UMD library，生命周期导出被丢弃
-- 解决：`library: { name: 'datav-app', type: 'umd' }`，name 与主应用 `registerMicroApps` 一致
+- 解决：`library: { name: 'app-micro-vue', type: 'umd' }`，name 与主应用 `registerMicroApps` 一致
 - 预防：新子应用上线前按 `01-architecture/micro-frontend.md` 核对清单
 
 ### [2026-11-13] 子应用挂载成功但白屏

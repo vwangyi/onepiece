@@ -2,19 +2,18 @@
   "name": "onepiece",
   "private": true,
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "turbo run //#nest:dev //#pkg:dev //#qiankun:dev //#vue:dev",
+    "dev": "turbo run //#nest:dev //#pkg:dev //#vue:dev //#qiankun:dev",
     "dev:all": "node ./scripts/dev-all.mjs",
-    "开始": "",
-    "vue:dev": "pnpm --filter app-micro-vue dev",
+    "// 开始": "",
     "nest:dev": "pnpm --filter app-node-nest dev",
     "pkg:dev": "node ./scripts/dev.js",
     "pkg:build": "node ./scripts/build.js",
+    "vue:dev": "pnpm --filter app-micro-vue dev",
     "qiankun:dev": "pnpm --filter app-main-qiankun2 dev",
-    "结束": "",
+    "// 结束": "",
     "preinstall": "npx only-allow pnpm",
     "prettier": "prettier --write \"**/*.{js,ts,mjs,cjs,json,tsx,css,less,scss,vue,html,md}\"",
     "eslint": "eslint",
@@ -39,8 +38,6 @@
       "path": "node_modules/cz-git"
     }
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.17.1",
   "engines": {
