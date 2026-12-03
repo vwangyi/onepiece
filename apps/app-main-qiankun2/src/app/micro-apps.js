@@ -1,4 +1,5 @@
 import { registerMicroApps, start } from 'qiankun';
+import { manifest } from './manifest';
 
 let started = false; // 是否启动乾坤的标识
 const microApps = [
