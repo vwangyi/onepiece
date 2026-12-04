@@ -4,6 +4,7 @@ import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
 import { handleError, onMounted } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
+import { backgroundColor } from 'onepiece-utils';
 
 const searchStore = useSearchStore();
 
@@ -21,17 +22,23 @@ function handleEnter() {
 <template>
   <div class="search">
     <NavBar />
-    <LogoSvg />
-    <SearchBox
-      :keyword="searchStore.keyword"
-      @update-keyword="v => searchStore.updateKeyword(v)"
-      @handle-enter="handleEnter"
-    />
+    <div
+      class="content"
+      :style="{/* ...backgroundColor() */}"
+    >
+      <LogoSvg />
+      <SearchBox
+        :keyword="searchStore.keyword"
+        @update-keyword="v => searchStore.updateKeyword(v)"
+        @handle-enter="handleEnter"
+      />
+    </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .search {
+  position: relative;
   width: 100vw;
   height: 100vh;
   background-color: #22242a; /* 暗色背景色 */
@@ -39,5 +46,12 @@ function handleEnter() {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+}
+
+.content {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
+  margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.5)); //
 }
 </style>

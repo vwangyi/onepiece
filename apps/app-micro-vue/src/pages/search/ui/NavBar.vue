@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { backgroundColor } from 'onepiece-utils';
 const data = [
   { title: '简历', path: '/resume' },
   { title: '消息', path: '/messages' },
@@ -11,7 +12,10 @@ const data = [
 ];
 </script>
 <template>
-  <div class="header">
+  <div
+    class="header"
+    :style="{/* ...backgroundColor() */}"
+  >
     <a-button
       v-for="item in data"
       :key="item.title"

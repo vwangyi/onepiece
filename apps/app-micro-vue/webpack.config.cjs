@@ -10,6 +10,7 @@ const CssMinimizerWebpackPlugin = require('css-minimizer-webpack-plugin');
 const TerserWebpackPlugin = require('terser-webpack-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
+const { QiankunWebpackPlugin } = require('@qiankunjs/bundler-plugin');
 
 module.exports = (_, { mode }) => {
   const envPath = path.resolve(__dirname, `.env.${mode}`);
@@ -33,16 +34,16 @@ module.exports = (_, { mode }) => {
       assetModuleFilename: 'assets/[name]_[contenthash:8][ext][query]',
       filename: 'js/[name]_[contenthash:8].bundle.js',
 
-      publicPath: '/',
-      globalObject: 'window',
+      // publicPath: '/',
+      // globalObject: 'window',
       // qiankun 要求子应用产物以 UMD 形式把生命周期挂到 window 上，
       // 否则主应用会报 You need to export lifecycle functions in xxx entry
-      library: {
-        type: 'umd', // 配合导出的钩子
-        name: pkg.name, // 必须和主应用 registerMicroApps 里的 name 保持一致（micro-apps.js 中注册名为 app-micro-vue）
-      },
-      libraryTarget: 'umd',
-      chunkLoadingGlobal: `webpackJsonp_${pkg.name}`,
+      // library: {
+      //   type: 'umd', // 配合导出的钩子
+      //   name: pkg.name, // 必须和主应用 registerMicroApps 里的 name 保持一致（micro-apps.js 中注册名为 app-micro-vue）
+      // },
+      // libraryTarget: 'umd',
+      // chunkLoadingGlobal: `webpackJsonp_${pkg.name}`,
     },
     module: {
       rules: [
@@ -152,6 +153,7 @@ module.exports = (_, { mode }) => {
           APP_TITLE: process?.env?.APP_TITLE,
         },
       }),
+      new QiankunWebpackPlugin({ packageName: pkg.name }),
       new VueLoaderPlugin(),
       // 4. 把变量注入前端业务代码，src 中可用 __APP_NODE_ENV__ 访问 process.env.NODE_ENV
       new webpack.DefinePlugin({

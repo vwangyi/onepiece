@@ -1,4 +1,5 @@
 import { registerMicroApps, start } from 'qiankun';
+import { manifest } from './manifest';
 
 let started = false; // 是否启动乾坤的标识
 const microApps = [
@@ -8,7 +9,8 @@ const microApps = [
     entry: '//localhost:1234', // 子应用的入口地址
     activeRule: '/sub-vue', // 路由前缀
     defaultPath: '/sub-vue/list', // 子应用的默认路由 完整路由
-    container: '#subapp-viewport',
+    // container: '#subapp-viewport',
+    // container: document.getElementById('#subapp-viewport'),
   },
 ];
 
@@ -18,15 +20,19 @@ export function getMicroApps() {
 
 export function setupQiankun() {
   if (started) return;
-  const m = microApps.map(app => {
-    return {
+
+  const container = document.getElementById('subapp-viewport');
+  if (!container) {
+    return new Error('容器元素尚未渲染');
+  }
+  registerMicroApps(
+    microApps.map(app => ({
       name: app.name,
       entry: app.entry,
       activeRule: app.activeRule,
-      container: app.container,
-    };
-  });
-  registerMicroApps(m);
+      container: container,
+    })),
+  );
   start();
   started = true;
 }

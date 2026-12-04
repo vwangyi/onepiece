@@ -7,7 +7,7 @@ const app = createApp(App);
 app.use(router);
 
 router.isReady().then(async () => {
-  app.mount('#app'); // 本项目主应用启动挂载后 再启动qiankun
+  app.mount('#app'); // 先挂载主应用的#app
   await nextTick();
-  setupQiankun();
+  setupQiankun(); // 再挂载 子应用的#app
 });

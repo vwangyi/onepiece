@@ -31,5 +31,8 @@
     "vue": "file:../../node_packages/vue-3.5.42.tgz",
     "vue-router": "catalog:",
     "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@qiankunjs/bundler-plugin": "catalog:"
   }
 }

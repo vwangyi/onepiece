@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue';
-
+import { backgroundColor } from 'onepiece-utils';
 const inputRef = useTemplateRef('inputRef');
 
 const props = defineProps<{
@@ -14,32 +14,44 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div class="google-search">
-    <div
-      class="google-add"
-      title="添加常用链接"
-      @click="$router.push('/links')"
-    >
-      <div class="img iconfont icon-jiahao1"></div>
-    </div>
-    <input
-      ref="inputRef"
-      class="google-inp"
-      type="text"
-      :value="keyword"
-      @input="e => emit('updateKeyword', (e.target as HTMLInputElement).value)"
-      @keyup.enter="() => emit('handleEnter')"
-    />
-    <div class="google-enter">
+  <div
+    class="google-search-container"
+    :style="{/* ...backgroundColor() */}"
+  >
+    <div class="google-search">
       <div
-        class="img iconfont icon-Machuichejian"
-        :style="{ opacity: keyword.length ? 1 : 0.4 }"
-      ></div>
+        class="google-add"
+        title="添加常用链接"
+        @click="$router.push('/links')"
+      >
+        <div class="img iconfont icon-jiahao1"></div>
+      </div>
+      <input
+        ref="inputRef"
+        class="google-inp"
+        type="text"
+        :value="keyword"
+        @input="
+          e => emit('updateKeyword', (e.target as HTMLInputElement).value)
+        "
+        @keyup.enter="() => emit('handleEnter')"
+      />
+      <div class="google-enter">
+        <div
+          class="img iconfont icon-Machuichejian"
+          :style="{ opacity: keyword.length ? 1 : 0.4 }"
+        ></div>
+      </div>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
+.google-search-container {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
 .google-search {
   position: relative;
   display: flex;
@@ -54,8 +66,6 @@ onMounted(() => {
   border-radius: 26px;
   margin: 0 auto;
   background-color: #363840;
-  /* 临时用这个来控制上下距离 */
-  margin-bottom: 300px;
 }
 .google-inp {
   flex: 1;

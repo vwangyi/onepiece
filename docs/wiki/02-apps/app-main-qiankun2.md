@@ -1,4 +1,4 @@
-# app-main-qiankun2（qiankun 主应用）
+# app-main-qiankun（qiankun 主应用）
 
 > 负责人: TODO | 最后更新: 2026-11-24
 
@@ -14,7 +14,7 @@ Vue 3 + Vue Router + qiankun + webpack 5（vue-loader）
 ## 3. 启动
 
 ```bash
-pnpm --filter app-main-qiankun2 dev   # http://localhost:4000
+pnpm --filter app-main-qiankun dev   # http://localhost:4000
 ```
 
 ## 4. 关键文件

@@ -36,12 +36,9 @@ async function render(props?: RenderProps) {
   router.afterEach(() => (document.title = `子应用`));
   app = createApp(App);
   app.use(router);
-
   app.use(createPinia());
-  app.use(router);
   app.use(VueQueryPlugin);
   app.use(Antd as unknown as Plugin);
-
   await router.isReady();
   app.mount(mountNode);
 }
