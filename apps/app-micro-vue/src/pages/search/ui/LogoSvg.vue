@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import GoogleSvg from './google-svg.svg';
+import { backgroundColor } from 'onepiece-utils';
 </script>
 <template>
-  <div class="google-logo">
+  <div
+    class="google-logo"
+    :style="{/* ...backgroundColor() */}"
+  >
     <div class="img">
       <img
         :src="GoogleSvg"
@@ -18,7 +22,7 @@ import GoogleSvg from './google-svg.svg';
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 80px 0 16px 0;
+  margin-bottom: 16px;
   .img {
     width: 272px;
     height: 92px;
