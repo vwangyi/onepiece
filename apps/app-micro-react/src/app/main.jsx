@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
+import { RouterProvider } from 'react-router-dom';
+import { createAppRouter } from '@/app/router';
 
 let root = null;
 
@@ -16,10 +17,18 @@ function render(props = {}) {
   if (!mountNode) {
     throw new Error('[app-micro-react] 挂载容器 #root 不存在');
   }
+
+  const poweredByQiankun = Boolean(window.__POWERED_BY_QIANKUN__);
+  // 每次 mount 都新建路由实例：qiankun 下用内存路由，重新进入子应用不会残留上次的路由状态
+  const router = createAppRouter({
+    memory: poweredByQiankun,
+    initialPath: poweredByQiankun ? window.location.pathname : '/',
+  });
+
   root = createRoot(mountNode);
   root.render(
     <StrictMode>
-      <App {...props} />
+      <RouterProvider router={router} />
     </StrictMode>,
   );
 }

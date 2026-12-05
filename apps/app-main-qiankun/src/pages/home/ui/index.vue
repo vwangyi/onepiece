@@ -11,25 +11,24 @@ onMounted(async () => {
   setFavicon(gSvg);
   // 只有停在主应用根路径时才默认进入 sub-vue，
   // 否则刷新 /sub-react/xxx 会被强制跳到 vue 子应用
+  console.log('router', router);
   if (router.currentRoute.value.path === '/') {
     router.push('/sub-vue/list');
   }
 });
-
-const enter = path => router.push(path);
 </script>
 
 <template>
   <div class="micro-nav">
     <button
       type="button"
-      @click="enter('/sub-vue/list')"
+      @click="$router.push('/sub-vue/list')"
     >
       进入 sub-vue 子应用
     </button>
     <button
       type="button"
-      @click="enter('/sub-react/list')"
+      @click="$router.push('/sub-react/list')"
     >
       进入 sub-react 子应用
     </button>

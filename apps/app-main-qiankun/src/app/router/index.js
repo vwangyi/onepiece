@@ -19,7 +19,7 @@ const routes = [
   // 兜底处理
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/',
+    component: () => import('@/pages/not-found'),
   },
 ];
 const router = createRouter({

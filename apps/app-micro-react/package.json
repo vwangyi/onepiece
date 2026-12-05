@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "catalog:"
   },
   "devDependencies": {
     "@qiankunjs/bundler-plugin": "catalog:",

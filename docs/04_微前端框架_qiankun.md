@@ -116,3 +116,5 @@ key: 'xxx'
 其实就是 不同的router造成的 vue-router react-router
 
 方案1:
+
+子应用通知主应用 换路由地址
