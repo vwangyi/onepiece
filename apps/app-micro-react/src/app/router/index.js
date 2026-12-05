@@ -7,31 +7,43 @@ import { SUB_APP_BASE } from '@/app/config';
 
 /**
  * react-router 的懒加载：lazy 返回的是路由配置对象，
- * 需要把页面模块的默认导出包装成 Component，路由表里就不再静态引入任何组件
+ * 需要把模块导出包装成 Component，路由表里就不再静态引入任何组件
  */
-const lazyComponent = loader => async () => ({
-  Component: (await loader()).default,
-});
+const lazyComponent =
+  (loader, exportName = 'default') =>
+  async () => ({
+    Component: (await loader())[exportName],
+  });
 
 export const routes = [
   {
-    // 布局路由：App 负责导航 + <Outlet />，子页面渲染在 Outlet 里
-    path: '/',
-    lazy: lazyComponent(() => import('@/app')),
+    // 根布局路由：没有 path，只负责全局能力（地址栏同步），不套任何页面 UI
+    lazy: lazyComponent(() => import('@/app/providers'), 'RootLayout'),
     children: [
-      // /sub-react 进来直接重定向到列表页（loader 重定向，不用额外引入组件）
-      { index: true, loader: () => redirect('list') },
       {
-        path: 'list',
-        lazy: lazyComponent(() => import('@/pages/list')),
+        path: '/empty-view',
+        lazy: lazyComponent(() => import('@/pages/empty-view')),
       },
       {
-        path: 'detail/:id',
-        lazy: lazyComponent(() => import('@/pages/detail')),
-      },
-      {
-        path: '*',
-        lazy: lazyComponent(() => import('@/pages/not-found')),
+        // 布局路由：App 负责导航 + <Outlet />，子页面渲染在 Outlet 里
+        path: '/',
+        lazy: lazyComponent(() => import('@/app')),
+        children: [
+          // /sub-react 进来直接重定向到列表页（loader 重定向，不用额外引入组件）
+          { index: true, loader: () => redirect('list') },
+          {
+            path: 'list',
+            lazy: lazyComponent(() => import('@/pages/list')),
+          },
+          {
+            path: 'detail/:id',
+            lazy: lazyComponent(() => import('@/pages/detail')),
+          },
+          {
+            path: '*',
+            lazy: lazyComponent(() => import('@/pages/not-found')),
+          },
+        ],
       },
     ],
   },

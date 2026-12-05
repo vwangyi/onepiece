@@ -1,17 +1,24 @@
-import { NavLink, Outlet } from 'react-router-dom';
-import { HostUrlSync } from '@/app/providers';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 
 const navLinkClass = ({ isActive }) => (isActive ? 'active' : '');
 
 function App() {
+  const navigate = useNavigate();
+
+  function handleClick() {
+    // 跳到子应用自己的 /empty-view 页面（qiankun 下完整地址是 /sub-react/empty-view）
+    navigate('/empty-view');
+  }
+
   return (
     <div>
-      <HostUrlSync />
       <p>我是react 子应用 vite + react</p>
       <p>
         运行环境：
         {window.__POWERED_BY_QIANKUN__ ? 'qiankun 微前端' : '独立运行'}
       </p>
+
+      <button onClick={handleClick}>点击我</button>
       <nav>
         <NavLink
           to='/list'
