@@ -121,6 +121,7 @@
     "@wangeditor/editor-for-vue": "catalog:",
     "@wangeditor/plugin-md": "catalog:",
     "ant-design-vue": "catalog:",
+    "@qiankunjs/bundler-plugin": "catalog:",
     "axios": "catalog:",
     "dayjs": "catalog:",
     "dexie": "catalog:",

@@ -94,3 +94,25 @@ html entry是注册自子应用的网址都是返回index.html
    <img :src="logo" /> 这样写就不会报错，webpack 会把 logo.png 打包到 dist 里，并且生成一个 hash 名称的文件，logo 变量就是这个文件的路径，qiankun环境下也能正确找到
 
 2. 字体文件 可以 使用 asset/inline 处理，这样字体文件会被转成 base64 内联到 js 里，减少http请求，同时解决了 qiankun环境下 iconfont.css 里引用的字体文件路径问题
+
+## 路由管理
+
+1. 谁控制路由？ 主应用 子应用 vue-router-history vue-router-hash react-router-hash react-router-history
+
+vue-router
+{
+back: null,
+current: '/order/list'
+}
+react-router
+{
+usr: null,
+key: 'xxx'
+}
+
+独自运行没有问题，但嵌入到qiankun中 共享同一个history 同一个浏览器api，就有问题。
+
+乾坤只是处理了 当前url激活哪个子应用 而没有处理 谁 用 history 谁维护history state
+其实就是 不同的router造成的 vue-router react-router
+
+方案1:
