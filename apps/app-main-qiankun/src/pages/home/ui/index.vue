@@ -9,14 +9,31 @@ const router = useRouter();
 onMounted(async () => {
   await nextTick();
   setFavicon(gSvg);
-  console.log('home mounted');
-  router.push('/sub-vue/list'); // 进入 sub-vue 子应用, 子应用将挂载 subapp-viewport 上
+  // 只有停在主应用根路径时才默认进入 sub-vue，
+  // 否则刷新 /sub-react/xxx 会被强制跳到 vue 子应用
+  if (router.currentRoute.value.path === '/') {
+    router.push('/sub-vue/list');
+  }
 });
+
+const enter = path => router.push(path);
 </script>
 
 <template>
-  <!-- <div>我是home</div> -->
-  <!-- <RouterLink to="/sub-vue/list">进入 sub-vue 子应用</RouterLink> -->
-  <!-- qiankun 子应用挂载点 -->
+  <div class="micro-nav">
+    <button
+      type="button"
+      @click="enter('/sub-vue/list')"
+    >
+      进入 sub-vue 子应用
+    </button>
+    <button
+      type="button"
+      @click="enter('/sub-react/list')"
+    >
+      进入 sub-react 子应用
+    </button>
+  </div>
+  <!-- qiankun 子应用挂载点：子应用将挂载到这里 -->
   <div id="subapp-viewport"></div>
 </template>
