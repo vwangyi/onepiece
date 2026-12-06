@@ -2,7 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 
 const navLinkClass = ({ isActive }) => (isActive ? 'active' : '');
 
-function App() {
+function App1() {
   const navigate = useNavigate();
 
   function handleClick() {
@@ -37,6 +37,14 @@ function App() {
       {/* 子页面渲染位置 */}
       <Outlet />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Outlet></Outlet>
+    </>
   );
 }
 
