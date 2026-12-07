@@ -9,10 +9,17 @@ const routes = [
       appName: 'sub-vue',
     },
   },
+  {
+    path: '/sub-react/:pathMatch(.*)*',
+    component: () => import('@/pages/home'),
+    meta: {
+      appName: 'sub-react',
+    },
+  },
   // 兜底处理
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/',
+    component: () => import('@/pages/not-found'),
   },
 ];
 const router = createRouter({

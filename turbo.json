@@ -22,6 +22,12 @@
       "dependsOn": ["//#pkg:build"],
       "passThroughEnv": ["*"]
     },
+    "//#react:dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["//#pkg:build"],
+      "passThroughEnv": ["*"]
+    },
     "//#qiankun:dev": {
       "cache": false,
       "persistent": true,

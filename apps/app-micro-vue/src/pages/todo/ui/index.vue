@@ -1,6 +1,13 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
 import ToDoHeader from './header.vue';
 import ToDoAppMain from './main.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+onMounted(() => {
+  console.log('router', router);
+});
 </script>
 
 <template>

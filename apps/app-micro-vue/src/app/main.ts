@@ -1,7 +1,11 @@
 import './public-path';
 import { createApp } from 'vue';
 import type { Plugin, App as AppType } from 'vue';
-import { createWebHistory } from 'vue-router';
+import {
+  createMemoryHistory,
+  createWebHashHistory,
+  createWebHistory,
+} from 'vue-router';
 import { createSubVueRouter } from './router';
 import { createPinia } from 'pinia';
 import App from './App';
@@ -32,7 +36,16 @@ async function render(props?: RenderProps) {
   if (!mountNode) {
     throw new Error('[app-micro-vue] 挂载容器 #app 不存在');
   }
-  router = createSubVueRouter(createWebHistory('/sub-vue'));
+  // -=========================== 解决路由 -==================
+  const history = window.__POWERED_BY_QIANKUN__
+    ? createMemoryHistory()
+    : createWebHashHistory();
+  // router = createSubVueRouter(createWebHistory('/sub-vue'));
+  router = createSubVueRouter(history);
+  if (window.__POWERED_BY_QIANKUN__) {
+    router.push(window.location.pathname || '/order/list');
+  }
+  // -=========================== 解决路由 -==================
   router.afterEach(() => (document.title = `子应用`));
   app = createApp(App);
   app.use(router);
