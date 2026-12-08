@@ -4,6 +4,8 @@ import ImageCapture from './ImageCapture.vue';
 import { computed } from 'vue';
 import { useImageCaptureStore } from '../model/image-capture';
 
+import Opencv from './opencv.vue';
+
 const imageCaptureStore = useImageCaptureStore();
 
 const open = computed({
@@ -37,6 +39,8 @@ const treeData = computed({
     >
       <!-- <button>呵呵</button> -->
     </ImageCapture>
+
+    <Opencv></Opencv>
   </div>
 </template>
 

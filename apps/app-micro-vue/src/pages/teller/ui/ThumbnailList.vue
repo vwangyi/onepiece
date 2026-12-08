@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import type { TreeProps } from 'ant-design-vue';
 import { computed } from 'vue';
-interface ThumbnailListProps {
+const props = defineProps<{
   selectedKeys: string[];
   expandedKeys: string[];
   treeData: TreeProps['treeData'];
-}
-const props = defineProps<ThumbnailListProps>();
+}>();
 
 const thumbnailList = computed(() => {
   return props.treeData?.find(item =>

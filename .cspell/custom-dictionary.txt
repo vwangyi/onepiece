@@ -30,6 +30,7 @@ hardline
 iconfont
 icss
 ICSS
+imread
 imshow
 iqiyi
 jiahao
