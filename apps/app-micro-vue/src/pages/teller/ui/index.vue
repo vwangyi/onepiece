@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { TreeProps } from 'ant-design-vue';
-import ImageCapture from './ImageCapture';
+import ImageCapture from './ImageCapture.vue';
 import { computed } from 'vue';
 import { useImageCaptureStore } from '../model/image-capture';
 
@@ -35,9 +35,8 @@ const treeData = computed({
       v-model:expanded-keys="expandedKeys"
       v-model:tree-data="treeData"
     >
+      <!-- <button>呵呵</button> -->
     </ImageCapture>
-
-    <GoToAdmin></GoToAdmin>
   </div>
 </template>
 
