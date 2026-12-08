@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { backgroundColor } from 'onepiece-utils';
+import { bgc } from 'onepiece-utils';
 const data = [
   { title: '简历', path: '/resume' },
   { title: '消息', path: '/messages' },
@@ -9,12 +9,13 @@ const data = [
   { title: '登录', path: '/login' },
   { title: '后台', path: '/admin' },
   { title: 'ERP', path: '/erp' },
+  { title: '柜面', path: '/teller' },
 ];
 </script>
 <template>
   <div
     class="header"
-    :style="{/* ...backgroundColor() */}"
+    :style="{/* ...bgc() */}"
   >
     <a-button
       v-for="item in data"

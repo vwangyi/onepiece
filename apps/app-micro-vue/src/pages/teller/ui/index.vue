@@ -47,6 +47,6 @@ const treeData = computed({
   height: 100vh;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  background-image: url('./coffee.png');
+  // background-image: url('./coffee.png');
 }
 </style>
