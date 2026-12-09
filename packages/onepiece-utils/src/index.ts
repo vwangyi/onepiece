@@ -182,7 +182,7 @@ export function randomDarkColor() {
   return `rgb(${rand()}, ${rand()}, ${rand()})`;
 }
 
-export function backgroundColor() {
+export function bgc() {
   const r = Math.floor(Math.random() * 256);
   const g = Math.floor(Math.random() * 256);
   const b = Math.floor(Math.random() * 256);

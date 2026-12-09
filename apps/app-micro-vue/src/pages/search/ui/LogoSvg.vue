@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import GoogleSvg from './google-svg.svg';
-import { backgroundColor } from 'onepiece-utils';
+import { bgc } from 'onepiece-utils';
 </script>
 <template>
   <div
     class="google-logo"
-    :style="{/* ...backgroundColor() */}"
+    :style="{/* ...bgc() */}"
   >
     <div class="img">
       <img

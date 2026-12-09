@@ -1,12 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { HomePage } from '@/pages/home';
-import { ImageProcessPage } from '@/widgets/image-process';
+// import { ImageProcessPage } from '@/widgets/image-process';
 import type { RouteRecordRaw } from 'vue-router';
 
 export const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/list' },
   { path: '/list', name: 'Search', component: () => import('@/pages/search') },
   { path: '/render', component: () => import('@/pages/render') },
+  { path: '/teller', component: () => import('@/pages/teller') },
   { path: '/links', name: 'Links', component: () => import('@/pages/links') },
   { path: '/tasks', name: 'ToDo', component: () => import('@/pages/todo') },
   { path: '/admin', name: 'Admin', component: () => import('@/pages/admin') },

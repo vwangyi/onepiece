@@ -25,6 +25,12 @@ module.exports = (_, { mode }) => {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.vue', '.scss', '.css'],
       mainFiles: ['index'],
       alias: { '@': path.resolve(__dirname, './src') },
+      // 新增：告诉 webpack5 这些 node 核心模块在浏览器端不需要 polyfill
+      fallback: {
+        crypto: false,
+        fs: false,
+        path: false,
+      },
     },
     entry: './src/app/main.ts',
     output: {

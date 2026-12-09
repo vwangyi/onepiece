@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue';
-import { backgroundColor } from 'onepiece-utils';
+import { bgc } from 'onepiece-utils';
 const inputRef = useTemplateRef('inputRef');
 
 const props = defineProps<{
@@ -16,7 +16,7 @@ onMounted(() => {
 <template>
   <div
     class="google-search-container"
-    :style="{/* ...backgroundColor() */}"
+    :style="{/* ...bgc() */}"
   >
     <div class="google-search">
       <div

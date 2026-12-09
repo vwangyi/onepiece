@@ -24,24 +24,25 @@
 // }
 
 // entities/user/api/userApi.ts
-import { request } from '@/shared/api';
-import { mapUserDTO } from '../model/mapper';
-import type { User, UserDTO } from '../model/types';
 
-export async function getCurrentUser(): Promise<User> {
-  const { data } = await request.get<UserDTO>('/users/me');
-  return mapUserDTO(data);
-}
+// import { request } from '@/shared/api';
+// import { mapUserDTO } from '../model/mapper';
+// import type { User, UserDTO } from '../model/types';
 
-export async function getUserById(id: string): Promise<User> {
-  const { data } = await request.get<UserDTO>(`/users/${id}`);
-  return mapUserDTO(data);
-}
+// export async function getCurrentUser(): Promise<User> {
+//   const { data } = await request.get<UserDTO>('/users/me');
+//   return mapUserDTO(data);
+// }
 
-export async function updateUser(
-  id: string,
-  payload: { name: string; email: string },
-): Promise<User> {
-  const { data } = await request.patch<UserDTO>(`/users/${id}`, payload);
-  return mapUserDTO(data);
-}
+// export async function getUserById(id: string): Promise<User> {
+//   const { data } = await request.get<UserDTO>(`/users/${id}`);
+//   return mapUserDTO(data);
+// }
+
+// export async function updateUser(
+//   id: string,
+//   payload: { name: string; email: string },
+// ): Promise<User> {
+//   const { data } = await request.patch<UserDTO>(`/users/${id}`, payload);
+//   return mapUserDTO(data);
+// }

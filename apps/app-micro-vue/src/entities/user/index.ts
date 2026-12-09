@@ -16,10 +16,10 @@
 // export { UserAvatar } from './ui/UserAvatar';
 
 // entities/user/index.ts
-export type { User, UserDTO, UserRole } from './model/types';
-export { userProfileSchema, type UserProfileFormData } from './model/schema';
+// export type { User, UserDTO, UserRole } from './model/types';
+// export { userProfileSchema, type UserProfileFormData } from './model/schema';
 
-export { getCurrentUser, getUserById, updateUser } from './api/user';
+// export { getCurrentUser, getUserById, updateUser } from './api/user';
 
-export { default as UserCard } from './ui/UserCard.vue';
-export { default as UserAvatar } from './ui/UserAvatar.vue';
+// export { default as UserCard } from './ui/UserCard.vue';
+// export { default as UserAvatar } from './ui/UserAvatar.vue';

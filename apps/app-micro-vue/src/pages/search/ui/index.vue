@@ -4,7 +4,7 @@ import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
 import { handleError, onMounted } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
-import { backgroundColor } from 'onepiece-utils';
+import { bgc } from 'onepiece-utils';
 
 const searchStore = useSearchStore();
 
@@ -24,7 +24,7 @@ function handleEnter() {
     <NavBar />
     <div
       class="content"
-      :style="{/* ...backgroundColor() */}"
+      :style="{/* ...bgc() */}"
     >
       <LogoSvg />
       <SearchBox

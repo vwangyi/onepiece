@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { TreeProps } from 'ant-design-vue';
-import ImageCapture from './ImageCapture';
+import ImageCapture from './ImageCapture.vue';
 import { computed } from 'vue';
 import { useImageCaptureStore } from '../model/image-capture';
+
+import Opencv from './opencv.vue';
 
 const imageCaptureStore = useImageCaptureStore();
 
@@ -35,9 +37,10 @@ const treeData = computed({
       v-model:expanded-keys="expandedKeys"
       v-model:tree-data="treeData"
     >
+      <!-- <button>呵呵</button> -->
     </ImageCapture>
 
-    <GoToAdmin></GoToAdmin>
+    <Opencv></Opencv>
   </div>
 </template>
 
@@ -47,6 +50,6 @@ const treeData = computed({
   height: 100vh;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  background-image: url('./coffee.png');
+  // background-image: url('./coffee.png');
 }
 </style>
