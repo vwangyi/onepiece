@@ -8,5 +8,9 @@ watch 和 computed
 
 模板引用ref 
 
+
+组件通信：
+父子 props emit 跨代
+
 props 和 emit 
 
