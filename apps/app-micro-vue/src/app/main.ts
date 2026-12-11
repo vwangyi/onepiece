@@ -13,6 +13,7 @@ import Antd from 'ant-design-vue';
 import './styles/index.css';
 import './iconfont/iconfont.css';
 import { VueQueryPlugin } from '@tanstack/vue-query';
+import directives from '@/shared/directives';
 
 let app: AppType | null = null;
 let router = null;
@@ -49,6 +50,7 @@ async function render(props?: RenderProps) {
   router.afterEach(() => (document.title = `子应用`));
   app = createApp(App);
   app.use(router);
+  app.use(directives);
   app.use(createPinia());
   app.use(VueQueryPlugin);
   app.use(Antd as unknown as Plugin);

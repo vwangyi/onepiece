@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue';
 import { bgc } from 'onepiece-utils';
-const inputRef = useTemplateRef('inputRef');
 
 const props = defineProps<{
   keyword: string;
 }>();
 
 const emit = defineEmits(['updateKeyword', 'handleEnter']);
-
-onMounted(() => {
-  inputRef.value?.focus();
-});
 </script>
 <template>
   <div
@@ -27,7 +22,7 @@ onMounted(() => {
         <div class="img iconfont icon-jiahao1"></div>
       </div>
       <input
-        ref="inputRef"
+        v-auto-focus
         class="google-inp"
         type="text"
         :value="keyword"

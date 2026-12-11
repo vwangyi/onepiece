@@ -46,27 +46,4 @@ store 是管理统一状态。状态只有一份。大家共享同一份。
 - 不推荐 写到函数外，需要共享请使用 store 
 
 
-
-
-## 把store提取为单独的npm包
-- 不要在包内部实例化 store（不要调用 createPinia()），让消费项目自己安装 pinia 并挂载。
-
-- 我知道了 虽然npm包是一个store 自己项目也有一个store 但注册是在自己项目中创建的一个store ，这个store 是 npm包和自己的store 组合而成的一个store 只要id不同就没有问题，所以最终还是满足 整个项目只有一个store的条件
-
-```text
-npm 包 (elpis-store-pinia)
-    └── export const useUserStore = defineStore('elpis-user', ...)
-
-项目内 (stores/product.ts)
-    └── export const useProductStore = defineStore('product', ...)
-
-项目入口 (main.ts)
-    └── const pinia = createPinia()
-    └── app.use(pinia)
-
-任何组件
-    ├── import { useUserStore } from 'elpis-store-pinia'
-    ├── import { useProductStore } from '@/stores/product'
-    ├── const userStore = useUserStore()      // 自动注册到 pinia 实例
-    └── const productStore = useProductStore() // 自动注册到同一个 pinia 实例
-```
+ 
