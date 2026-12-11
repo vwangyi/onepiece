@@ -4,6 +4,11 @@
 ## 组合式 选项式 
 
 ## style样式穿透
+样式穿透 在 `scoped` 样式中能够修改**子组件内部**或**第三方组件**的样式。
+由于 `scoped` 会给当前组件的元素添加一个唯一属性（如 `data-v-xxx`），导致普通的选择器无法作用到子组件的根节点以外的元素。 
+推荐统一使用 `::v-deep` (Vue 2) 或 `:deep()` (Vue 3)。
+parent :deep(.xxx) {}
+parent ::v-deep .xxx {}
 ## 封装思想
 
 
@@ -207,10 +212,23 @@ v-if 可以控制 子组件的初始化时机
 
 ## 动态组件
 动态组件 component 
+> component 组件  动态组件本质就是把组件当成一个变量去使用
+应用场景有很多 比如同一个dom位置 需要根据条件展示不同的组件
+比如弹窗内容 弹窗是同一个 但是内容不同 内容就用动态组件 
+
+动态组件： 运用场景 当多个组件需要切换展示在同一组件中时 用 `<compoent :is="组件名"></compoent>` 传is为组件名 组件名是变量 可以动态
+如下所示 Patients Students ReadTeacher 等组件 需要展示在 conponent组件   
+类似于 router-view 多个子组件需要根据条件展示在 父组件的router-view的地方
+
+
+动态组件 把组件当成一个变量去使用
+动态路由 把路由 路径 当成一个变量去使用
+动态属性 把属性名 :[xx]="xx" 当成一个变量去使用
+ 
 
 ## 异步组件
 
-## 缓存组件keep-alive
+## KeepAlive组件
 是什么：KeepAlive可以在动态切换组件时，缓存不显示的组件实例。
 输入框内容没有丢失
 
@@ -277,6 +295,16 @@ once: true, // 只监听一次 Vue3.4+
  watch 在 keep-alive 下 
      
 ## nextTick
+- nextTick就是 当我们修改数据，内存中的数据是同步修改，但页面上DOM是异步渲染的。nextTick可以确保在DOM更新之后执行，操作的是最新的DOM。
+
+- nextTick  和 生命周期的更新阶段类似 
+- 底层实现 支持Promise就用Promise实现 不支持就用setTimeout 等其他方式
+- nextTick 就是 当我们修改数据，内存中的数据是同步修改的，
+- 但 页面上DOM是异步渲染的 nextTick 可以确保在 DOM更新之后执行，操作的是最新的 DOM。
+
+
+当我们修改响应式数据之后 希望在渲染之后执行一些操作。这些操作就放到nextTick里面， 比如拿最新的DOM 
+
 
 ## key属性
 key属性是xx 如何使用
@@ -304,6 +332,41 @@ keyValue++
 一般是把vue文件里面的js逻辑抽离出来复用。
 
 hooks用来复用有状态逻辑或拆分模块的 hooks的返回值是响应式数据 不建议把ref到hooks外部做全局通信。 应用场景 比如 需要接收props的值 做不同的数据处理 就可以用hooks 依然保持响应式
+ hooks是把 容器组件里面的业务逻辑抽离出来，这也导致了 容器组件和展示组件的边界模糊。好处是业务逻辑复用。
+
+
+ 以前是 容器组件 + 展示组件 
+ 现在是 展示组件 + 多个颗粒度更细的hooks
+
+
+
+展示组件一定是存在的
+
+
+store和hooks
+ 
+## 普通函数和组合式函数区别
+ hooks 是 vue3 提供的一个叫组合式函数，类似 vue2 的 mixins
+
+普通js函数是复用无状态逻辑，返回的值是最终值不会变化。比如lodash 或我们自己写防抖节流。
+vue的hooks组合式函数是 复用有状态逻辑，返回的值会根据逻辑而变化。
+
+hooks和组件差不多，hooks就是把组件的js逻辑抽离出来。 都有自己的状态，区别是 组件有template，hooks没有template
+
+ 组合式函数和store的区别 
+hooks是复用有状态逻辑（状态是各自分开的）
+store 是管理统一状态。状态只有一份。大家共享同一份。
+
+ hooks函数的状态
+- 写到函数内和函数外的区别
+- 1 写到函数内 每次使用都是创建新的状态
+- 2 写到函数内 每次使用都是返回同一个变量（相当于store 可以共享同一份状态）
+
+- 不推荐 写到函数外，需要共享请使用 store 
+
+
+ 
+
 
 
 ## Vue插件
@@ -402,7 +465,6 @@ toValue 和 unref 有什么区别
 
 
 ## 透传 
-
 v-bind="attrs"
 ```js
 https://cn.vuejs.org/guide/components/attrs.html
@@ -417,9 +479,42 @@ https://cn.vuejs.org/guide/components/attrs.html
 容器组件是 调用接口 处理数据 调用展示组件。 传递props和emit给展示组件。
 容器组件和展示组件是 类时代产生的概念。hooks时代让两者边界变得模糊。经常是hooks + 展示组件 配合使用了。
 
+
+ 
+容器组件 可以直接访问 store 或调用api 负责数据获取状态管理 调用展示组件，包含业务 不会包含UI。一般是放views下
+ 
+展示组件 是纯粹的UI渲染，数据都是通过props接收 没有业务状态 只有自身的ui状态。包含ui不包含业务。
+
+
+
 ## store
 store 是做全局状态管理一个数据仓库。
-
+ 
+## Pinia
+Pinia 是 Vue 的状态管理库，可以全局共享状态。
+ 
+## option store 
+state action getter 
+```js 
+const useXxxStore = defineStore("xxx", {
+  state: () => ({}),
+  action: {}, 
+  getters: {},
+}) 
+```
+ 
+## setup store  
+state就是 ref
+action就是 function
+getter 就是 computed 
+ 
+ 
+```js  
+const useXxxStore = defineStore("xxx", () => {
+  return {}
+})
+```
+ 
 
 ## 
 vue中复用代码 可以通过 组件和组合式函数
@@ -433,4 +528,19 @@ vue中复用代码 可以通过 组件和组合式函数
 只有当所需功能只能通过直接的 DOM 操作来实现时，才应该使用自定义指令。
 缺点不建议在组件上使用 
 
-## 
+## 组件名字
+defineOptions({ name: 'Sza' });
+不支持 defineOptions 需要额外的script标签来导出name
+ <script>export default {name: 'xx'}</script>
+
+在组件自己的模板中递归引用自己时
+在 Vue 开发者工具中的组件树显示时
+在组件抛出的警告追踪栈信息中显示时
+应用场景一 
+● <keep-alive /> 的 include 和 exclude 属性根据组件的 name 进行匹配，如果想要条件性地被 keep-alive 缓存，就必须显式声明一个 name 属性。
+应用场景二：
+● 组件递归引用自己，在 Vue 组件中只需要引用的组件名称与当前组件 name 属性保持一直，组件是可以自己引用自己的，这点在编写类似于 Tree 树形组件时十分有用。需要注意的一点是，为避免死循环递归，请带上条件语句。
+
+##
+
+

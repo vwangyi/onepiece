@@ -5,7 +5,10 @@ import LogoSvg from './LogoSvg.vue';
 import { handleError, onMounted } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
 import { bgc } from 'onepiece-utils';
-
+// <script>
+// export default { name: '哈哈' };
+//
+console.log('SearchBox', SearchBox);
 const searchStore = useSearchStore();
 
 onMounted(() => {
