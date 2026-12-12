@@ -19,7 +19,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="micro-nav">
+  <!-- <div class="micro-nav">
     <button
       type="button"
       @click="$router.push('/sub-vue/list')"
@@ -32,7 +32,13 @@ onMounted(async () => {
     >
       进入 sub-react 子应用
     </button>
+  </div> -->
+
+  <div :style="{ width: '100vw', height: '100vh', backgroundColor: '#22242a' }">
+    <!-- qiankun 子应用挂载点：子应用将挂载到这里 -->
+    <div
+      id="subapp-viewport"
+      :style="{ width: '100vw', height: '100vh', backgroundColor: '#22242a' }"
+    ></div>
   </div>
-  <!-- qiankun 子应用挂载点：子应用将挂载到这里 -->
-  <div id="subapp-viewport"></div>
 </template>
