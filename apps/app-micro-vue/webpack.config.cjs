@@ -163,11 +163,13 @@ module.exports = (_, { mode }) => {
       new VueLoaderPlugin(),
       // 4. 把变量注入前端业务代码，src 中可用 __APP_NODE_ENV__ 访问 process.env.NODE_ENV
       new webpack.DefinePlugin({
-        __BUILD_TOOLS__: JSON.stringify('webpack'),
+        __APP_BUILD_TOOLS__: JSON.stringify('webpack'),
         __APP_NODE_ENV__: JSON.stringify(process.env.NODE_ENV),
         __APP_PORT__: JSON.stringify(process.env.PORT),
-        __ENV_VERSION__: JSON.stringify(process.env.ENV_VERSION),
+        __APP_ENV_VERSION__: JSON.stringify(process.env.ENV_VERSION),
         __APP_VERSION__: JSON.stringify(pkg.version),
+        __APP_NAME__: JSON.stringify(pkg.name),
+
         __VUE_OPTIONS_API__: true, // Vue3是否支持 Options API
         __VUE_PROD_DEVTOOLS__: false, // Vue3生产环境是否启用 DevTools Vue 调试工具
         __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false, // 生产环境水合失败时 是否显示详细信息

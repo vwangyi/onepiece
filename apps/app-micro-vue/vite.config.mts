@@ -20,11 +20,13 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       drop: env.VITE_DROP_CONSOLE === 'true' ? ['debugger'] : [],
     },
     define: {
-      __BUILD_TOOLS__: JSON.stringify('vite'),
+      __APP_BUILD_TOOLS__: JSON.stringify('vite'),
       __APP_NODE_ENV__: JSON.stringify(env.NODE_ENV),
       __APP_PORT__: JSON.stringify(env.PORT),
-      __ENV_VERSION__: JSON.stringify(env.ENV_VERSION),
+      __APP_ENV_VERSION__: JSON.stringify(env.ENV_VERSION),
       __APP_VERSION__: JSON.stringify(pkg.version),
+      __APP_NAME__: JSON.stringify(pkg.name),
+
       __VUE_OPTIONS_API__: true, // Vue3是否支持 Options API
       __VUE_PROD_DEVTOOLS__: false, // Vue3生产环境是否启用 DevTools Vue 调试工具
       __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false, // 生产环境水合失败时 是否显示详细信息
