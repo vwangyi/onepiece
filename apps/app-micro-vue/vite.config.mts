@@ -10,21 +10,25 @@ import pkg from './package.json' with { type: 'json' };
 const cwd = process.cwd();
 
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
-  const env = loadEnv(mode, cwd, '');
+  const NODE_ENV = mode || 'development';
+  const env = loadEnv(NODE_ENV, cwd, '');
+  const isDev = NODE_ENV === 'development';
+  const isProd = NODE_ENV === 'production';
+  const IS_DROP_CONSOLE = env.DROP_CONSOLE === 'true';
+  const VERSION = isProd ? pkg.version : env.VERSION;
 
   return {
     esbuild: {
       // 用于移除函数调用，如 console.log
-      pure: env.VITE_DROP_CONSOLE === 'true' ? ['console.log'] : [],
+      pure: IS_DROP_CONSOLE ? ['console.log'] : [],
       // 用于移除语句，如 debugger
-      drop: env.VITE_DROP_CONSOLE === 'true' ? ['debugger'] : [],
+      drop: IS_DROP_CONSOLE ? ['debugger'] : [],
     },
     define: {
       __APP_BUILD_TOOLS__: JSON.stringify('vite'),
-      __APP_NODE_ENV__: JSON.stringify(env.NODE_ENV),
+      __APP_NODE_ENV__: JSON.stringify(NODE_ENV),
       __APP_PORT__: JSON.stringify(env.PORT),
-      __APP_ENV_VERSION__: JSON.stringify(env.ENV_VERSION),
-      __APP_VERSION__: JSON.stringify(pkg.version),
+      __APP_VERSION__: JSON.stringify(VERSION),
       __APP_NAME__: JSON.stringify(pkg.name),
 
       __VUE_OPTIONS_API__: true, // Vue3是否支持 Options API
@@ -46,17 +50,17 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       format: 'es',
     },
     server: {
-      port: Number(env.VITE_PORT),
-      open: env.VITE_OPEN === 'true',
+      port: Number(env.PORT),
+      open: env.OPEN === 'true',
       proxy: {
         '/api': {
-          target: String(env.VITE_BASE_URL), // 后端 NestJS 默认端口
+          target: String(env.BASE_URL), // 后端 NestJS 默认端口
           changeOrigin: true,
           rewrite: path => path.replace(/^\/api/, ''),
         },
         // /socket.io这个key值是socket.io这个库决定的
         '/socket.io': {
-          target: String(env.VITE_BASE_URL),
+          target: String(env.BASE_URL),
           changeOrigin: true,
           ws: true, // 关键：支持 WebSocket 升级
         },

@@ -13,19 +13,22 @@ const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const { QiankunWebpackPlugin } = require('@qiankunjs/bundler-plugin');
 
 module.exports = (_, { mode }) => {
-  const envPath = path.resolve(__dirname, `.env.${mode}`);
+  const NODE_ENV = mode || 'development';
+  const envPath = path.resolve(__dirname, `.env.${NODE_ENV}`);
   dotenv.config({ path: path.resolve(__dirname, '.env') });
   dotenv.config({ override: true, path: envPath });
-  const isDev = process.env.NODE_ENV === 'development';
+  const isDev = NODE_ENV === 'development';
+  const isProd = NODE_ENV === 'production';
+  const VERSION = isProd ? pkg.version : process.env.VERSION;
 
   return {
-    mode: isDev ? 'development' : 'production',
-    devtool: isDev ? false : 'source-map',
+    mode: NODE_ENV,
+    devtool: isProd ? 'source-map' : false,
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.vue', '.scss', '.css'],
       mainFiles: ['index'],
       alias: { '@': path.resolve(__dirname, './src') },
-      // 新增：告诉 webpack5 这些 node 核心模块在浏览器端不需要 polyfill
+      // 告诉 webpack5 这些 node 核心模块在浏览器端不需要 polyfill
       fallback: {
         crypto: false,
         fs: false,
@@ -147,7 +150,7 @@ module.exports = (_, { mode }) => {
         : null,
       // ForkTsCheckerWebpackPlugin 只做类型检查,不做编译
       new ForkTsCheckerWebpackPlugin({
-        async: process.env.NODE_ENV === 'development',
+        async: isDev,
         typescript: { configFile: path.resolve(__dirname, 'tsconfig.json') },
       }),
       new HtmlWebpackPlugin({
@@ -155,19 +158,18 @@ module.exports = (_, { mode }) => {
         favicon: path.resolve(__dirname, './public/favicon.png'),
         title: process?.env?.APP_TITLE,
         templateParameters: {
-          FAVICON_VERSION: pkg.version,
+          FAVICON_VERSION: VERSION,
           APP_TITLE: process?.env?.APP_TITLE,
         },
       }),
       new QiankunWebpackPlugin({ packageName: pkg.name }),
       new VueLoaderPlugin(),
-      // 4. 把变量注入前端业务代码，src 中可用 __APP_NODE_ENV__ 访问 process.env.NODE_ENV
+      // 4. 把变量注入前端业务代码
       new webpack.DefinePlugin({
         __APP_BUILD_TOOLS__: JSON.stringify('webpack'),
-        __APP_NODE_ENV__: JSON.stringify(process.env.NODE_ENV),
+        __APP_NODE_ENV__: JSON.stringify(NODE_ENV),
         __APP_PORT__: JSON.stringify(process.env.PORT),
-        __APP_ENV_VERSION__: JSON.stringify(process.env.ENV_VERSION),
-        __APP_VERSION__: JSON.stringify(pkg.version),
+        __APP_VERSION__: JSON.stringify(VERSION),
         __APP_NAME__: JSON.stringify(pkg.name),
 
         __VUE_OPTIONS_API__: true, // Vue3是否支持 Options API
