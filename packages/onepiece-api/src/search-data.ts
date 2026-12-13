@@ -75,7 +75,7 @@ export const links = [
     key: 12,
     title: '抖音',
     link: 'https://www.douyin.com/',
-    keywords: ['douyin', '抖音', '短视频'],
+    keywords: ['dy', 'douyin', '抖音', '短视频'],
   },
   {
     key: 13,

@@ -2,7 +2,7 @@
 
 ![alt text](image.png)
 
-# 山治的梦想 ------ 传说之海 AllBlue
+#
 
 - `npm i -g @nestjs/cli`: `用npm全局下载nest命令 得到nest命令`
 
@@ -19,19 +19,6 @@
 user模块
 
 redis
-
-登录状态持久化
-
-1. cookie （客户端）
-2. localStorage/sessionStorage （客户端）
-3. session （服务端）
-4. jwt token （服务端）
-
-客户端不安全 js可以直接操作cookie和web storage
-
-Session+cookie方案 需要多 维护一张表（服务器成本高一般只有有钱的大厂会采用这个方案，只考虑安全 不考虑维护成本 不缺钱就用这个）
-
-Jwt方案（是大中小厂都会使用的方案 既考虑服务器维护成本 又考虑安全 就用 jwt）
 
 Auth权限模块
 User用户模块
