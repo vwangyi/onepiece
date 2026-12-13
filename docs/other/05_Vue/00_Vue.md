@@ -67,15 +67,73 @@ createVNode
 ## 常用的模版指令
 v-model v-bind v-on 
 
-## v-bind和props 
+## v-bind指令 和 props
 props 可以 监听、计算属性 temlate模版 中 直接响应 
 - v-bind和props ： props用 计算属性 监听 template中 可以自动响应  $attrs 
+1.  接收的props数据  在 computed watch template中 可以正确的响应式
+2. v-bind 批量传递
+ 赋值一个相同的值 不算是改变props
+ v-bind: 可以简写为一个 : 
+ v-on: 可以简写为 一个 @ 
+v-bind的修饰符 
+动态参数
+<a :[key]="url"> ... </a>
+<my-div :haha.prop="xxx" />
+<my-div :haha.sync="xxx" /> 
+
+```js
+const props = defineProps({});
+const data = ref([]);
+watch(() => props, async () => {
+  await xx();
+  data.value = [props.xx + 1]
+})
+const data = computed(() => props.xxx)
+```
+ 
 
 
 ## v-if/v-else
 
 
-## v-on和emit 
+## v-on指令 和 emit
+
+1. v-on: 简写为 @ 
+
+2. defineEmits()必须放在 script setup 的顶级作用域下。
+
+3. @click.native 绑定原生click事件
+
+4. 批量绑定事件 v-on="对象" 
+
+5. 事件参数， 事件不加小括号 默认收到事件对象e。 加了小括号由小括号里面的参数决定。 $event是xx
+
+6. v-on同样支持 动态事件名 
+
+```js
+const emit = defineEmits(['inFocus', 'submit']) // JS中需要显式接收一下事件 
+
+emit('submit', '参数1') // js中使用 emit() template中使用 $emit()
+
+<div @click="$emit('触发的事件名', '参数1')"></div>
+```
+
+## v-for指令
+
+v-for指令用来 渲染 循环列表 可遍历数组/对象/字符串/数字
+
+```js 
+<div v-for="item in arr"> 
+```
+
+ 
+## v-if指令 v-show指令
+
+v-if指令 
+v-show指令
+
+v-if和v-show有什么区别
+ 
 
 - v-on和emit  js调用 const emit = defineEmits([]);  template中调用 $emit('事件名', '传参')
 
@@ -307,6 +365,21 @@ once: true, // 只监听一次 Vue3.4+
 
 
 ## key属性
+key可以传
+
+key
+是什么：key是虚拟dom的一个属性，使用一个唯一且稳定的值，来决定真实dom是否复用。
+优缺点：如果传index或不传。缺点是增加了操作真实dom的次数
+讲应用：应用场景是
+
+    v-for中可以高效复用
+    v-if中 可以防止复用 比如输入框会导致输入内容没有清空比如 后端返回的唯一id 或 Symbol() 
+    dom上用key 可以刷新dom 
+
+
++ crypto.randomUUID()
++ Symbol()
+
 key属性是xx 如何使用
 
 keyValue++
@@ -541,6 +614,15 @@ defineOptions({ name: 'Sza' });
 应用场景二：
 ● 组件递归引用自己，在 Vue 组件中只需要引用的组件名称与当前组件 name 属性保持一直，组件是可以自己引用自己的，这点在编写类似于 Tree 树形组件时十分有用。需要注意的一点是，为避免死循环递归，请带上条件语句。
 
-##
+
+## v2和v3区别
 
 
+```js
+问：Vue2 和 Vue3 区别
+ 是什么：区别是  开发模式、生命周期、响应式原理、diff 算法、都有区别。
+  
+面试题 问 v2和v3的区别 
+只需要 带出 有哪些点 即可 不需要对每一个点 深入说明  
+当问到 某一个点 才进行详细介绍 
+```

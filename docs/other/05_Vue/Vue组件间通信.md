@@ -306,39 +306,7 @@ store 是一个插件  用来实现状态管理的
 Vue.use() 用来安装插件的  会调用插件的install方法
 ```
  
-
-
-## 模板指令
-```js
-// 指令 就是 html的标签属性
-// 元素html5属性   <div id="app" class="hello" ></div>
-// vue指令        <div v-xxx="xxx"></div>、
-// element指令    v-loading 全局指令 <el-button type="primary" @click="open">打开 Dialog</el-button>
-// 自定义指令     v-focus、
-// 动态指令    :[xxx]="xxx" @:[xxx]="xxx" 等等
-```
-
-### 插值语法 `{{ }}`
-```vue 
-<template>
-  <div>{{ msg }} {{ '可以是js表达式 不能是语句' }} </div>
-</template> 
-<script>
-常见表达式：用于 计算的一个式子 可以产生一个值的式子
-{{ '123' }} 
-{{ 1 + 3 }} 
-{{ () => '123' }} 
-{{ func() }} 
-{{ function () { return '123' } }}
-{{ true ? '123' : '456' }}
-常见语句： 语句内部通常包含一个或多个表达式
-{{ '赋值语句 ' var a = 1 }}  
-{{ 'if语句 ' if (ok) { return message } }}
-{{ 'for语句 ' for (var i = 0; i < 10; i++) { console.log(i)}}}   
-</script> 
-```
-
-
+ 
 ### v-slot 
 ```vue
 v-slot 用于接收函数形参
@@ -359,69 +327,7 @@ v-html=''     v-html的取值 会替换掉标签体中所有内容  (会解析�
 v-html 可以解析结构  解析的结构是 后端服务器提供的 因为我们信任后端服务器 不能是用户提供 我们不信任用户 可能导致攻击 
 
 ```
- 
-### v-clock v-once v-pre （不重要）
-```js
-v-cloak指令没有值，Vue实例创建完毕并接管容器后 会删除v-cloak属性
-使用css属性选择器 [v-cloak]{display:none} 解决网速慢时 页面展示{{xxx}}的问题
-
-v-once指令:没有值
-1.v-once所在节点在初次动态渲染后，就视为静态内容了。
-2.以后数据的改变不会引起v-once所在结构的更新，可以用于优化性能。
- v-once  // 用来保证标签中的内容只渲染一次  一般用在模板中
-
-
-v-pre指令:没有值
-1.加了v-pre的标签 vue不会解析
-2.可利用它跳过:那些没有使用指令语法、没有使用插值语法的节点，会加快编译。
-v-pre  // 用来跳过当前标签的编译过程  一般用在模板中
-```
-### v-loading
-```js
-element-ui的内置指令
-```
-
-### key
-### ref 
-> 当你不得不获取dom时 用ref  原生js用给标签打id 或 class 来获取dom   但vue里面一般给标签打一个ref属性 来获取DOM
-```vue
-给标签 打一个ref='xx'标识  类似原生id class   用 this.$refs.xx获取
-<template>
-  <div>
-    <!--
-          一般给普通标签打ref 来获取DOM
-    -->
-    <div ref="adc">
-      <span ref="aa">123</span>
-    </div>
-    <!--
-          一般给子组件打ref 拿到子组件实例  常用于 父组件调用子组件方法
-    -->
-    <my-list ref="list" />
-  </div>
-</template>
-
-<script>
-import MyList from './MyList.vue'
-export default {
-  components: {
-    MyList
-  },
-  mounted() {
-    console.log(this.$refs) 
-    console.log(this.$refs.list.list)   // [1, 2, 3, 4]
-  }
-}
-</script>
-```
-
-
-
-### is
-### slot
-### slot-scope
-### scope
-
+   
 
 ### class
 ```vue 
@@ -566,23 +472,4 @@ export default {
  
 
 
- 
- 
-
-###  内置组件
-```vue
-component
-transition
-transition-group
-keep-alive
-slot
-
-```
-### 自己封装 组件实例对象
-```vue
-封装组件
-
-可以参考饿了么团队是怎么封装组件的 或者其他一些知名团队的组件封装方式
-
-npm账号 aquila19 
-Wy364109@@  
+  
