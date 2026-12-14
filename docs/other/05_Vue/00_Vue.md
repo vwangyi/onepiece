@@ -301,7 +301,17 @@ onDeactivated / deactivated
 ## 响应式数据 
 
 ## ref 和 reactive 
+ref：可以放任意类型（数字、字符串、对象、数组），脚本里要 .value，模板自动解包；
+• reactive：只能接收对象 / 数组 / Map / Set，不能直接放基本类型，直接访问属性，没有 .value；
+• 官方现在更推荐优先用 ref，因为它规避了 reactive 的引用替换、解构丢响应的坑。
 
+reactive1. 不能直接给 state 整体赋值新对象，会断开代理引用，响应失效：
+
+reactive 整体赋值 会丢掉响应式 ref整体赋值不会丢
+reactive解构也会丢响应式 ref可以解构
+超大列表、不需要深层监听：shallowRef / shallowReactive，减少依赖追踪开销
+
+## toRef
 ## 监听和计算属性
 
 computed只能是同步的 ，watch 可以同步可以异步
@@ -492,9 +502,8 @@ setter：当修改数据时，就调用之前记录的函数。
 
 isRef() 
 unref()​: 如果参数是 ref，则返回内部值，否则返回参数本身。 unref的返回值会丢失响应式 
-toValue() 若参数是ref或getter就拿到值， 否则原样返回
 
-toRef() toRefs() toRef(props, 'data', {}) 和 toRefs(props)  都是为了让响应式数据保持链接 
+
 ref()  ref(props.data) 是复制快照，适合保存历史值或非响应式数据 只是用props作为默认值  返回一个响应式数据
 
 isProxy()
@@ -504,6 +513,7 @@ isReadonly()
 ## toRef和toRefs
 toRef和toRefs 包裹 props。可以保持props的响应式链接， 而用 ref包裹props 是重新创建一个响应式 和之前的props断开链接
 
+toRef() toRefs() toRef(props, 'data', {}) 和 toRefs(props)  都是为了让响应式数据保持链接 
 ```js
 export function useWatchHistory(props) { 
   const { name, style } = toRefs(props);
@@ -515,12 +525,23 @@ export function useWatchHistory(props) {
 import {useWatchHistory} from ''
 const {name, style} = useWatchHistory(props); 
 ```
+先一句话区分：
+• toRef：拿一个对象的属性，生成一个和原对象保持联动的 ref（不是复制值）
+• toRefs：批量把 reactive 对象所有属性转为 ref，是 toRef 的批量版
+• toValue：把 ref、getter、普通值“拆开”拿到最终值，Vue3.3+ 新增，偏向安全取值
+
+✅ 传入 reactive 对象：得到的 ref 具备完整响应联动，改了能更新页面（最常用场景）
+• ✅ 传入普通 JS 对象：ref 和原属性双向同步，但对象本身不是响应式，不会驱动视图
+• ✅ 传入 ref 里面的对象：比如 const data = ref({name:'x'})，toRefs(data.value) 也能用
+• ❌ 不能传基本类型（数字、字符串），会报错
+面试一句话
 ## toValue()
 
 toValue可以把 ref的.value 和 getter 的return 的值取出来。
 
 缺点是 丢失响应式 
 
+toValue() 若参数是ref或getter就拿到值， 否则原样返回
 ## isRef
 isRef 判断是不是ref 
 
