@@ -14,7 +14,7 @@ export interface ApiResponse<T> {
 
 /** 创建共享的 axios 实例，业务代码统一通过 request 发请求 */
 export const request: AxiosInstance = axios.create({
-  baseURL: import.meta.env?.VITE_BASE_URL ?? '/',
+  baseURL: import.meta.env?.BASE_URL ?? '/',
   timeout: 10_000,
 });
 

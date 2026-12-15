@@ -18,12 +18,8 @@ function render(props = {}) {
     throw new Error('[app-micro-react] 挂载容器 #root 不存在');
   }
 
-  const poweredByQiankun = Boolean(window.__POWERED_BY_QIANKUN__);
-  // 每次 mount 都新建路由实例：qiankun 下用内存路由，重新进入子应用不会残留上次的路由状态
-  const router = createAppRouter({
-    memory: poweredByQiankun,
-    initialPath: poweredByQiankun ? window.location.pathname : '/',
-  });
+  // 路由统一用 browser history + basename（qiankun 下 basename 是 /sub-react）
+  const router = createAppRouter();
 
   root = createRoot(mountNode);
   root.render(

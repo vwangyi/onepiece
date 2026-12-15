@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import NavBar from './NavBar.vue';
+import HInput from './h-input.vue';
 import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
-import { handleError, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
 import { bgc } from 'onepiece-utils';
-
+// <script>
+// export default { name: '哈哈' };
+//
+console.log('SearchBox', SearchBox);
 const searchStore = useSearchStore();
 
 onMounted(() => {
@@ -24,7 +28,7 @@ function handleEnter() {
     <NavBar />
     <div
       class="content"
-      :style="{/* ...bgc() */}"
+      :style="{}"
     >
       <LogoSvg />
       <SearchBox
@@ -52,6 +56,7 @@ function handleEnter() {
   width: 100%;
   height: auto;
   margin-bottom: 0; //  calc((100vh - 50vh)); // - (92px + 16px + 50px)
-  margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.5)); //
+  margin-top: calc((100vh - 50vh - 60px - (92px + 16px + 50px) * 1.2));
+  background-color: v-bind('bgc().backgroundColor');
 }
 </style>

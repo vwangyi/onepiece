@@ -97,3 +97,59 @@ export default {
  vue3相当于 内部少了 model 这个配置项   v3的 v-model 类似于 v2的 .sync 
 
 ```
+
+
+## 响应式数据
+
+
+## 数据双向绑定 
+数据双向绑定是 数据变化界面自动更新，界面上的用户输入也会自动更新数据。
+v-model 是数据双向绑定的语法糖。 
+vue2采用 Object.defineProperty + 发布订阅模式 实现
+vue3采用 Proxy + Reflect 实现
+
+
+## v-model
+v-model 是数据双向绑定的语法糖。 
+
+双向绑定就是 v-bind和v-on的组合。
+
+
+数据双向绑定 = v-model = v-bind v-on = 数据变化界面自动更新，界面上的用户输入也会自动更新数据 
+
+const model = defineModel<string>({ default: '1' });
+    <HInput v-model="model" />
+
+
+
+value	input = modelValue update:modelValue 
+
+v2默认是 value 和 input 通过 model配置项修改 prop 和    model: { prop: 'title', event: 'change' },
+v3默认是 modelValue 和 update:modelValue   通过 v-model:title="pageTitle" /> 直接修改 传递多个v-model 
+
+v2和v3的区别是 
+1. v3 取消了 .sync 修饰符与 model 选项，
+
+## defineProperty + 发布订阅模式
+Vue 2：Object.defineProperty + 发布订阅
+Vue 2 通过 Object.defineProperty 把 data 中的每个属性改写成 getter/setter：
+
+getter：在模板渲染时收集依赖（哪些 Watcher 用到了这个属性）
+
+setter：当数据被修改时，通知所有依赖的 Watcher 重新计算并更新视图
+
+配合 Observer（监听器）+ Dep（依赖收集）+ Watcher（订阅者）+ Compiler（模板编译） 组成完整的响应式系统。
+
+
+## Proxy
+Vue 3 改用 Proxy 代理整个对象，解决了 Vue 2 的几个痛点：
+
+能监听新增/删除属性（Vue 2 需要 Vue.set/Vue.delete）
+
+能监听数组索引和 length 变化
+
+懒代理，性能更好
+
+不需要递归遍历初始化
+
+

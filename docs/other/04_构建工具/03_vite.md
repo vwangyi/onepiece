@@ -133,7 +133,7 @@ const url = computed(() => new URL(`@/assets/${img.value}/.png`, import.meta.url
 
 有时候图片不在本地服务器 而是其他服务器 比如后端、CDN 等等  把import.meta.url换成正确的服务器地址就行
 const url = computed(() => new URL(`@/assets/${img.value}/.png`, 'http://xxx.cdnxxx.com'))
-const url = computed(() => new URL(`@/assets/${img.value}/.png`, import.meta.env.VITE_BASE_URL))
+const url = computed(() => new URL(`@/assets/${img.value}/.png`, import.meta.env.BASE_URL))
 
 ```
 

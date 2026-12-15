@@ -1,98 +1,38 @@
-# 路由
-- vue官网：https://cn.vuejs.org/guide/scaling-up/routing.html#routing
-- vuerouter官网：https://router.vuejs.org/zh/introduction.html
-
-
-- 上次学到 https://router.vuejs.org/zh/guide/essentials/dynamic-matching.html
-
-## 客户端路由 vs 服务端路由
-
-```js
-import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router';
-const router = createRouter({
-  history: createWebHistory(), // history模式
-  // history: createWebHashHistory(), // hash模式
-  routes: []
-});
-import { createMemoryHistory, createRouter } from 'vue-router'
-
-import HomeView from './HomeView.vue'
-import AboutView from './AboutView.vue'
-
-const routes = [
-  { path: '/', component: HomeView },
-  { path: '/about', component: AboutView },
-]
-
-const router = createRouter({
-  history: createMemoryHistory(),
-  history: createWebHistory(), // history模式
-  // history: createWebHashHistory(), // hash模式
-  routes,
-})
-export default router;
-```
-
-
++ [vue-router路由有几种模式？说说它们的区别？](https://github.com/haizlin/fe-interview/issues/416) 5
++ [vue-router有哪几种导航钩子（ 导航守卫 ）？ ](https://github.com/haizlin/fe-interview/issues/415)5
++ [怎么实现路由懒加载呢？ ](https://github.com/haizlin/fe-interview/issues/374)5
++ [如果vue-router使用history模式，部署时要注意什么？](https://github.com/haizlin/fe-interview/issues/370) 5
++ [route和router有什么区别？ ](https://github.com/haizlin/fe-interview/issues/369)5
  
 
-## vuerouter@4 
-```vue
-<script setup>
-import { useRoute, useRouter } from 'vue'; 
-const route = useRoute();
-const router = useRouter();  // 只能在 vue文件中 拿到router ， js文件中拿不到 是undefined
-</script>
-```
-# VueRouter 
+路由懒加载
 
+## hash模式 history模式
 
-## router对象
+## 路由器生命周期钩子
 
-```js
-
-
-// 路由器的 前置守卫  to是新路由 from是之前路由 next()是放行
-router.beforeEach((to, from, next) => {}) 
-
-// 全局守卫 这和 router.beforeEach 类似，
-区别是在导航被确认之前，同时在所有组件内守卫和异步路由组件被解析之后，解析守卫就被调用。 
-router.beforeResolve((to, from, next) => {})
-
-// 路由器的 后置守卫
-router.afterEach((to, from) => {})
-
-// 可以动态的添加路由到路由器中 route对象必须有唯一值name
+router.beforeEach
+router.beforeResolve
+router.afterEach
 router.addRoute()
 
-// 获取所有route对象
-router.getRoutes() 
-
-// 当路由准备好了就会调用这个回调函数
-router.onReady()
-// 
-router.onError(回调函数)
-
-// next() 可以传递哪些参数
-next() // 放行
-next(false) // 跳转终止
-next('/home') // 放行到某个地址
-next({path:'/home'}) // 跳转到某个地址
-next({name:'home'}) // 跳转到某个路由规则的name
-
-
-route 路由对象 API
 
 route.path // 获取当前路由的路径
 route.params // 获取当前路由的params参数
 route.query // 获取当前路由的query参数
 route.fullPath // 获取当前路由的完整路径
 route.matched // 当前路由的匹配到的路由规则
-```
-
-## route对象
 
 
+## RouterView
+
+
+
+- 上次学到 https://router.vuejs.org/zh/guide/essentials/dynamic-matching.html
+ 
+
+
+  
 
 ## RouterView 出口组件
 ```js
@@ -128,69 +68,23 @@ RouterView 经常配合 缓存组件keep-alive 使用
 
 
 ```
-## RouterLink 组件
-```js
 
-// router-link 底层就是 a标签 
-<router-link></router-link>
-<router-link /> 默认是push模式 下面是开启replace模式
-<router-link replace />    
-<router-link :replace="true" />    
-<router-link to="/about" active-class="类名" />  
-<router-link to="/home/login?name=zs&age=18"></router-link>
-
-//   to属性 传字符串 会被 当作 path来处理
-//   to属性 传对象 这个对象 和 push方法的对象写法一样
-
-//   push函数也可以传字符串 会被 当作 path来处理
-
-router 路由器跳转 传参数
-```
-
-
-## ======
-
+  
 
 ## 组件内钩子 
 ```js
 
 import { 
-  onBeforeRouteEnter, 
-  onBeforeRouteUpdate, 
-  onBeforeRouteLeave
+  onBeforeRouteEnter, // beforeRouteEnter
+  onBeforeRouteUpdate, // beforeRouteUpdate
+  onBeforeRouteLeave， // beforeRouteLeave
 } form 'vue-router' 
 
-组件内新增守卫
-组合式
-
-onBeforeRouteEnter((to, from, next) => {})
+ 
 
 
-选项式
-export default {
-  template: `...`,
-  beforeRouteEnter: function(to, from, next) {
-    // 在渲染该组件的对应路由被 confirm 前调用
-    // 不！能！获取组件实例 `this`
-    // 因为当守卫执行前，组件实例还没被创建
-  },
-  beforeRouteUpdate: function(to, from, next) {
-    // 在当前路由改变，但是该组件被复用时调用
-    // 举例来说，对于一个带有动态参数的路径 /foo/:id，在 /foo/1 和 /foo/2 之间跳转的时候，
-    // 由于会渲染同样的 Foo 组件，因此组件实例会被复用。而这个钩子就会在这个情况下被调用。
-    // 可以访问组件实例 `this`
-  },
-  beforeRouteLeave: function(to, from, next) {
-    // 导航离开该组件的对应路由时调用
-    // 可以访问组件实例 `this`
-  }
-} 
 
 ```
-
-
-
-
 
 
   
