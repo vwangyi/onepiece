@@ -9,6 +9,7 @@ catalog:
   '@tanstack/vue-query': ^5.108.4
   '@tanstack/vue-query-devtools': ^6.4.7
   '@techstark/opencv-js': 5.0.0-release.1
+  '@types/jest': ^30.0.0
   '@vueuse/core': ^14.3.0
   '@wangeditor/editor': ^5.1.23
   '@wangeditor/editor-for-vue': ^5.1.12

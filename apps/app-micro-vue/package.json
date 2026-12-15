@@ -19,6 +19,7 @@
     "@tanstack/vue-query": "catalog:",
     "@tanstack/vue-query-devtools": "catalog:",
     "@techstark/opencv-js": "catalog:",
+    "@types/jest": "catalog:",
     "ant-design-vue": "catalog:",
     "axios": "catalog:",
     "lodash": "catalog:",

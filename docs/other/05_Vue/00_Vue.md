@@ -81,16 +81,7 @@ v-bind的修饰符
 <my-div :haha.prop="xxx" />
 <my-div :haha.sync="xxx" /> 
 
-```js
-const props = defineProps({});
-const data = ref([]);
-watch(() => props, async () => {
-  await xx();
-  data.value = [props.xx + 1]
-})
-const data = computed(() => props.xxx)
-```
- 
+
 
 
 ## v-if/v-else
@@ -336,6 +327,20 @@ const c = watch(() => a.value, (newValue, oldValue) => {
   console.log(newValue, oldValue)
 })
 
+const props = defineProps({});
+const data = ref(1);
+watch(() => props.xxx, async () => {
+  await nextTick();
+  data.value = [props.xxx + 1]
+}, 
+{
+  immediate: true,
+  flush: 'pre',  // dom更新前调用
+  flush: 'post', // dom更新后调用
+  flush: 'sync', // 数据变化后立即同步执行 （ 慎用 会打破vue的异步批量更新优化 性能差）  
+})
+const data = computed(() => props.xxx)
+ 
 
 1. watch需要手动指定依赖源 watcheffct 用哪个依赖哪个
 2. watch需要手动配置是否初始化执行一次 watcheffct默认立即执行一次
@@ -373,6 +378,8 @@ once: true, // 只监听一次 Vue3.4+
 
 当我们修改响应式数据之后 希望在渲染之后执行一些操作。这些操作就放到nextTick里面， 比如拿最新的DOM 
 
+## 异步批量更新
+vue采用异步批量更新策略 好处是 缺点是 
 
 ## key属性
 key可以传

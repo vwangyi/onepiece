@@ -2,6 +2,15 @@
 document.title = 'JavaScript';
 </script>
 
+## 颜色值
+
+16进制 #F00
+rgb和rgba格式 rgba(1,1,1,.2)
+渐变色格式
+focusBackgroundImage:
+'linear-gradient(to right , rgba(0, 178, 153,1) 0% ,rgba(0, 178, 153,1) 40%,rgba(0, 125, 203,1) 60%,rgba(0, 125, 203,1) 100%)',
+'linear-gradient(to right, rgba(220, 53, 69, 1) 0%, rgba(220, 53, 69, 1) 40%, rgba(180, 20, 40, 1) 60%, rgba(180, 20, 40, 1) 100%)',
+
 ## 防抖节流
 
 函数频繁触发，不执行。停下来一段时间不再触发，才执行一次。
