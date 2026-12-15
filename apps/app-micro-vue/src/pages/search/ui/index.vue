@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import NavBar from './NavBar.vue';
+import HInput from './h-input.vue';
 import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
-import { handleError, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
 import { bgc } from 'onepiece-utils';
 // <script>

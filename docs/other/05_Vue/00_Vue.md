@@ -31,6 +31,52 @@ viewmodel负责管理UI相关的数据和业务逻辑，是vue中的setup
 ## 组件通信
  组件通信： 父子 跨代 
 
+
+> 父子间通信
+```js
+  // 通过v-bind:给子组件传递参数
+  <my-div :age="18"></my-div> 
+ // 子组件内部 用 props配置项 接收 模版中和watch可以拿到每次更新的值 
+
+  // 通过v-on给子组件传递 事件函数 参数名是 onclick
+  <my-div @onclick="func"></my-div>
+ // 子组件实例对象 vm.$on('onclick', this.func)  一般不通过dom实例对象绑定 而是直接在模版中 @click=""
+ // 子组件中 用this.$emit('事件参数名', '实参1')
+
+
+  // 通过 插槽 给子组件传 一段dom结构 传递插槽 本质就是传递一个回调函数
+  <my-div>
+    <template v-slot:default="scope">我是dom结构,我收到的参数{{scope}}</template>
+    <template v-slot:hello="scope">我是dom结构,我收到的参数{{scope}}</template>
+  </my-div>
+  // 子组件用 <slot name="default" :params="p"></slot> 接收
+
+  // 通过ref拿到子组件实例对象 可以实现父组件调用子组件的方法
+
+```
++ Vue组件通信
+    - 组件通信，有 父子 兄弟 跨代 全局
+    - 父子通信
+        * 父子通信 只能传 3个东西 属性 事件 插槽
+        * 属性和事件 用 props和emits 或 $attrs接收 ($attrs包含所有事件和属性 用porps和emit接收后 $attrs会自动剔除   )
+        * 插槽用 slot标签 或 $slots接收
+        - ref  
+            1. ref 
+
+
+           ref可以向外面抛方法 。 最后注意：少用ref 1. 直接拿组件里面的方法属性 这是不合理的 2.容易打破单向数据流  
+           不建议用 但实际情况只能用那就用  element组件库用的多 antd用的少
+
+        - defineExport 
+    - 兄弟通信 
+        * eventBus
+    - 跨代通信
+        * 用 provide 和 inject
+    - 全局通信
+        * 用 vuex 或 pinia 
+ 
+
+
 ## 依赖注入 provide/inject
 provide 是提供依赖， inject 是注入并接收依赖。
 provide  是提供依赖， inject  是注入并接收依赖。
@@ -55,7 +101,7 @@ const message = inject(locationSymbol, () => new ExpensiveClass(), true);
 单向数据流：数据只能父→子，修改必须子→父（通过事件）
 双向数据绑定：（如 `v-model`）：本质上是单向数据流 + 事件监听的语法糖，并不是真正打破了单向数据流
 
-## diff算法 
+
 ## 虚拟dom 
 import { h, createVNode } from 'vue'
 h函数用来创建虚拟DOM
@@ -82,7 +128,18 @@ v-bind的修饰符
 <my-div :haha.sync="xxx" /> 
 
 
+ 
+## v-html v-text
+```vue
+            v-html="msg"  // 用来替换标签中的内容  会将标签中的内容当做html代码解析 
+            v-text="msg"  // 用来替换标签中的内容 
+            
+v-text=''     v-text的取值 会替换掉标签体中所有内容 (不会解析标签 当文本字符串使用) {{}}
+v-html=''     v-html的取值 会替换掉标签体中所有内容  (会解析标签) {{}} 不要在用户提交的内容上使用v-html
 
+v-html 可以解析结构  解析的结构是 后端服务器提供的 因为我们信任后端服务器 不能是用户提供 我们不信任用户 可能导致攻击 
+
+```
 
 ## v-if/v-else
 
@@ -128,6 +185,9 @@ v-if和v-show有什么区别
 
 - v-on和emit  js调用 const emit = defineEmits([]);  template中调用 $emit('事件名', '传参')
 
+## 组件实例对象
++ v2 中 this 是 组件实例对象
++ setup 中使用 getCurrentInstance() 方法获取 组件实例对象
 ## v-model
 - 大表单双向绑定 为什么卡顿
 
@@ -142,6 +202,7 @@ vue3的v-model 支持多绑定 底层改了什么： v2和v3都支持多绑定
 - 双向绑定与虚拟dom diff算法的关系
 
  v-model在自定义组件上默认绑定的是什么？ v2 defineModel 和 v3 
+使用v-model是用性能 换取 开发效率
 
 ## v-slot 和 slot  插槽
 给 slot标签传 v-bind 则是 在 template上 #名字="scoped接收"
@@ -159,8 +220,36 @@ useTemplateRef 和 ref 和 defineExpose  vm.expose = {};
 
 - useTemplateRef v3.5
 - ref 
+```javascript
+ref属性 传值方式。
+
+1 直接传字符串 
+2 传函数 <div :ref="(el) =>  getDomRef(el, col)"  >
+
+useTemplateRef() 
+
+<div :ref="(el) =>  getDomRef(el, col)"  >
+
+const refs = ref({});
+function getDomRef(el, col) {
+  if (el) {
+      refs.value[`ref-${col.id }`] = el
+  }
+}  
 
 
+    const inpRef = ref({});
+    // columns.forEach(item => {
+    //   const refName = `inpRef-${item.id}`;
+    //   // inpRef.value[refName] = useTemplateRef(refName)
+    //   inpRef.value[refName] = ref(refName)
+    // })
+```
+```js
+// defineExport({}); // 把传递的对象 挂载 当前组件实例的某个属性上   defineExport({}) 等价于 vm.exposed = {}; 
+const vm = getCurrentInstance();
+vm.exposed = {}; // 等价于 defineExport({}); 
+```
 
 ```vue
 <script setup lang="ts">
@@ -274,7 +363,36 @@ v-if 可以控制 子组件的初始化时机
 动态路由 把路由 路径 当成一个变量去使用
 动态属性 把属性名 :[xx]="xx" 当成一个变量去使用
  
+```javascript
+// 1 引入一个vue组件
+  import AaaBbb from '路径'
+// 2 在配置项中 注册组件
+  components: { AaaBbb }
+// 3 在template模板中 用-横杠 使用组件标签  可以使用动态组件 is是传递一个组件名变量 一般是引入多个组件 可以动态传递组件名实现动态组件渲染
+  <aaa-bbb /> || <aaa-bbb></aaa-bbb> || <component :is="'AaaBbb'"/>
+```
 
+
+
+动态组件： 运用场景 当多个组件需要切换展示在同一组件中时 用 `<compoent :is="组件名"></compoent>` 传is为组件名 组件名是变量 可以动态  
+如下所示 Patients Students ReadTeacher 等组件 需要展示在 conponent组件  
+类似于 router-view 多个子组件需要根据条件展示在 父组件的router-view的地方
+
+
+## template和render函数的区别
+1）template适合简单的组件封装，render函数适合复杂的组件封装
+2）template理解起来相对简单，但灵活性不高，性能低，而render灵活性较高，对使用者要求亦高
+3）render函数渲染没有编译过程，相当于把代码直接给程序，所以容易出现错误，对使用者要求高
+4）render函数较template优先级别高
+不管是template语法糖 或 jsx 语法糖 最终都会转为 render函数 
+封装组件用template还是render函数？？ 
+Vue中render函数和template的区别
+vue中一般 使用template来创建HTML,有时也会使用JavaScript来创建HTML，这时就需要render函数
+render函数中有一个参数叫h也就是creatElement,render函数将createElement的返回值放到HTML中
+createElement有3个参数：
+第一个参数（必写参数，类型是字符串，对象，函数）主要用于提供DOM的html内容
+第二个参数（可选，类型是对象）主要用于设置这个DOM的一些样式。属性，传的组件的参数，绑定事件之类的
+第三个参数（可选，类型是数组）主要是指改节点下还有其他节点
 ## 异步组件
 
 ## KeepAlive组件
@@ -301,6 +419,18 @@ reactive1. 不能直接给 state 整体赋值新对象，会断开代理引用�
 reactive 整体赋值 会丢掉响应式 ref整体赋值不会丢
 reactive解构也会丢响应式 ref可以解构
 超大列表、不需要深层监听：shallowRef / shallowReactive，减少依赖追踪开销
+
+ref与reactive 是 Vue 3 新推出的主要 API 之一，它们主要用于响应式数据的创建。
+
+1、在 Vue 3 中 reactive 能做的，ref 也能做，reactive 不能做的，ref 也能做。
+
+2、ref 函数创建的响应式数据，在模板中可以直接被使用，在 JS 中需要通过 .value 的形式才能使用。Reactive操作数据与读取数据：均不需要.value。
+
+3、ref 函数可以接收原始数据类型与引用数据类型。reactive 函数只能接收引用数据类型，比如对象。
+
+4、ref 底层还是使用 reactive 来做，ref 是在 reactive 上在进行了封装，增强了其能力，使它支持了对原始数据类型的处理。
+
+
 
 ## toRef
 ## 监听和计算属性
@@ -654,3 +784,389 @@ defineOptions({ name: 'Sza' });
 只需要 带出 有哪些点 即可 不需要对每一个点 深入说明  
 当问到 某一个点 才进行详细介绍 
 ```
+
+
+
+## 问：tempalte、jsx、h函数的区别
+在 vue 中 template模版 jsx h函数 3 种写法都可以描述界面html结构 
+
+总结：
+
+“所以，我的选择策略通常是：
+
+1 首选模板，因为它简单、高效，能覆盖90%以上的业务场景。
+
+2 当模板变得笨重、充满难以维护的v-if链时，我会考虑使用 JSX 来利用JavaScript的表达力。
+
+3 只有在开发非常底层的组件或处理极度动态的渲染时，我才会动用最终的武器——h函数。
+
+这三种方式并非互斥，而是相辅相成的。理解它们的差异，能帮助我们在合适的场景选择最合适的工具，从而写出更高效、更易维护的代码。”
+  
+1. template： 
+使用场景：
+*   绝大多数业务页面和组件。
+*   对首屏渲染和更新性能有要求的场景。 
+
+2. JSX： 
+使用场景：
+*   高阶组件 (HOC)：封装组件逻辑。
+*   动态组件：根据数据动态生成标签名（如h1到h6）。
+*   复杂的插槽处理。
+*   组件库开发（如 Element Plus 的部分组件）。
+
+3. h 函数 
+使用场景：
+*   通常不直接手写，除非是在非常底层的库开发中，或者为了避免引入 JSX 插件。
+*   在 render 函数中直接返回极简结构。
+ 
+1.  默认使用 template：
+    这是 Vue 的精髓所在。它能让你写出结构清晰的代码，并自动获得最好的运行时性能。对于 95% 的业务开发，template 是最佳选择。
+
+2.  遇到“模板语法写起来很痛苦”时，切换 JSX：
+    当你发现自己在 template 中写了大量的 v-if、v-for 嵌套，或者需要复杂的 JS 逻辑来计算渲染结构时，不要犹豫，改用 JSX。代码的可维护性远比微小的性能损耗重要。
+
+3.  避免手写 h 函数：
+    除非你在写 Vue 插件或者极其简单的测试用例，否则 h 函数的嵌套写法会让代码难以阅读。如果需要渲染函数，请直接使用 JSX。
+💡 进阶提示
+如果你非常依赖 JSX 的灵活性，但又担心性能问题，可以关注 Vue 生态中的 Vapor 模式（或 vue-jsx-vapor 插件）。
+它试图在保留 JSX 写法的同时，通过新的编译技术实现类似 template 的细粒度更新，从而解决 JSX 的性能痛点。
+ 
+
+
+## vue中拿DOM
+不推荐在vue中操作dom 违背vue的核心
+
+```js 
+// 1 首先通过 e.target 拿到当前被点击的dom
+// 2 通过 打ref 拿到dom
+// 3 document.querySelector('.item:last-child') 通过原生选择器拿到dom 
+// 4 通过 this 拿到当前组件的实例 
+```
+## 动态class 和 动态tyle 
+```js
+字符串 多个字符串空格分隔
+数组格式
+对象格式
+用在组件上面 会自动合并到组件的根元素上 和已有的class合并
+``` 
+
+## 最长递增子序列
+ 
+- 最长递增子序列可以保证子序列在原序列中位置是不变的。
+是什么：将复杂问题 拆分为 简单的重叠子问题，通过解决子问题来解决原问题。
+https://www.bilibili.com/video/BV1u8411U7WL 、
+
+最长递增子系列是什么最长递增子序列 可以保证 子序列在原序列中位置是不变的， 
+  子序列不要求是连续的 子串必须是连续的vue3用了 动态规划 二分查找 贪心算法 回溯修正 
+    来求最长递增子序列动态规划 
+      是把一个复杂问题 分解为 多个小问题1.
+        动态规划(dp)将复杂的问题分解为相同的子问题，
+        求解子问题后将其存起来根据子问题之间的关系逐步求解二分查找每次都折半查找
+          查找范围都会缩小一半2.二分查找在一组有序数组中，折半查找，提高查找效率，贪心算法每一步做选择 都选择局部最优解3. 贪心算法也叫贪婪算法，我们朝着一个大的目标前进, 在每一步做选择的时候，始终选择局部最优解回溯修正 
+  为了解决贪心算法带来的问题时间复杂的是 O(n * log n)新建节点新建节点
+
+- 扩展问题
+
+- 什么是子序列 什么是子串？ 子序列不需要连续，子串必须是连续的 
+- 最长递增子系列
+- 是什么
+- 最长递增子序列 可以保证 子序列在原序列中位置是不变的， 子序列不要求是连续的 子串必须是连续的
+- vue3用了 动态规划 二分查找 贪心算法 回溯修正 来求最长递增子序列
+- 动态规划 是把一个复杂问题 分解为 多个小问题
+
+- 1.动态规划(dp)将复杂的问题分解为相同的子问题，求解子问题后将其存起来根据子问题之间的关系逐步求解
+
+- 二分查找每次都折半查找 查找范围都会缩小一半
+
+- 2.二分查找在一组有序数组中，折半查找，提高查找效率，
+
+- 贪心算法每一步做选择 都选择局部最优解
+
+- 3. 贪心算法也叫贪婪算法，我们朝着一个大的目标前进, 在每一步做选择的时候，始终选择局部最优解
+
+- 回溯修正 为了解决贪心算法带来的问题
+- 时间复杂的是 O(n * log n)
+
+
+## diff算法 
+
+diff是 对比两个虚拟DOM 实现最小量更新的算法，最复杂的情况是如何对比数组
+
+
+vue2是采用 头头 尾尾 头尾 尾头 建立key映射表 的顺序来对比。
+头头 尾尾 依次比对是处理 更新文本 的情况。
+头尾 尾头 交叉比对是处理 移动节点 的情况。
+建立key映射表是一个兜底处理，dom会删除重建，性能差
+
+
+vue3是采用 最长递增子序列 来优化 移动节点，
+只需要移动 最长递增子序列 之外的元素，而不是像v2那样移动所有元素，性能大大提升
+
+它们的好处是 都用了 同层比较 都用了key值，v3的好处是 用js的性能换取浏览器渲染dom的性能
+
+
+● 为什么要按照 头头 尾尾 头尾 尾头 的顺序比对？
+  ○ 照时间复杂度递增来排序的 ， 为了优先处理 最常见的更新场景
+● 建立旧数组key映射表 具体是怎样的?
+  ○ { key: 下标， ... } 
+  ○ 一个 map 对象，key 是旧数组的 key 值，value 是对应的下标
+  ○ 新数组的 key 在映射表里面找 找不到就创建 找到就移动。
+  ○ 这个循环查找 性能就不好 v3 用最长递增子系列 进行优化了 
+● 最长递增子系列是怎么做的？ 
+● 如何判断 dom 没有更新？
+  ○ 打开 F12 把 dom 的文本进行修改 ，然后在点击更新
+  ○ 修改后没有变说明 dom 是复用的 没有更新。
+● 如何判断是同一个虚拟节点
+  ○ 标签名 相同 且 key值相同
+● 如何移动真实dom？ 插入一个已经存在的节点 就会移动
+● 数组越界访问是 undefined 
+● 生成数组细节
+  ○ 数组长度
+    ■ 是新数组剩余项的个数
+  ○ 数组项
+    ■ 初始值是0 表示创建DOM
+    ■ 会根据旧数组项的key 在新数组里面对应的索引+1
+    ■ 新数组里面找不到 旧数组项就应该删除
+●  v3 时间复杂度 增加了   n * log n
+  ○ v3的最长递增子序列的时间复杂度是 O (n * log n)  
+  ○ 单从js来看 复杂度比v2 时间复杂度是O(n) 还高  js性能降低了
+  ○ 但v3的最长递增子序列是 用js性能 换取 浏览器渲染DOM的性能
+  ○ 所以整体来说 v3的性能高于v2
+  
+
+
+
+function diff(oldArr, newArr) {
+    // 两个数组长度不一样 所以需要4个指针 
+    let newStartIndex = 0, oldStartIndex = 0;
+    let newEndIndex = newArr.length - 1, oldEndIndex = oldArr.length - 1;
+    
+    while() {
+    
+       /* 头头 - 开始 */
+       if(sameNode(oldArr[oldStartIndex], newArr[newStartIndex])) { // 如果是同一个节点
+           patch(); // 更新
+           ++startIndex;
+       }
+       /* 头头 - 结束 */
+      
+       /* 尾尾 - 开始 */
+       else if () {
+         
+       }
+       /* 尾尾 - 结束 */
+    }
+}
+
+
+旧数组项的剩余项(中间部份) 
+const keyMap = {
+  旧数组的key: 旧数组的index
+}
+
+新数组的剩余项组成的数组 求这个序列的最长递增子序列 
+const arr = new Array(6).fill(0); // [0,0,0,0,0,0]
+
+最长递增子序列就可以确定 哪些元素不用移动
+
+            ● 成数组细节
+              ○ 数组长度
+                ■ 是新数组剩余项的个数
+              ○ 数组项
+                ■ 初始值是0 表示创建DOM
+                ■ 会根据旧数组项的key 在新数组里面对应的索引+1
+                ■ 新数组里面找不到 旧数组项就应该删除
+
+
+/*
+  第一优先级：头头比对、尾尾比对（最快、最理想的情况）
+
+头头（旧前 vs 新前） 和 尾尾（旧后 vs 新后）：
+
+为什么优先？ 因为这两种情况是性能最佳的场景。如果节点相同，意味着它们的位置极有可能根本没有发生变化。
+
+操作成本：只需要进行简单的patchVnode（更新内容）即可，完全不需要进行任何DOM移动操作。只需要移动指针，计算成本极低。
+
+常见场景：在列表的开头或末尾新增/删除一个项时，另一端的项就满足这种比对。
+
+第二优先级：头尾比对、尾头比对（处理移动的常见情况）
+
+头尾（旧前 vs 新后） 和 尾头（旧后 vs 新前）：
+
+为什么其次？ 这两种情况预示着节点发生了跨度的移动。虽然需要移动DOM，但算法依然能通过一次比对就精准定位。
+
+操作成本：需要一次patchVnode和一次insertBefore移动操作。成本比第一种高，但比最后一种低。
+
+常见场景：将一个节点从列表头部移到尾部，或从尾部移到头部。例如 [A, B, C] -> [C, A, B]，第一轮头头（A vs C）不匹配，但尾头（C vs C）匹配，就能发现C从尾部移动到了头部。
+
+最后优先级：暴力查找（最坏情况）
+
+如果以上四种情况全部失败：
+
+这才不得不使用最耗时的方案：拿新前节点的key去旧节点数组中遍历查找。
+
+为什么最后？ 因为它的时间复杂度是O(n)，是成本最高的操作。可能会触发多次查找和移动。
+
+常见场景：列表发生了完全无序的重排，或者中间插入了新项。
+
+// patch 打补丁
+function patch(oldVnode, newVnode) {
+   if(oldVnode.sel === newVnode.sel && oldVnode.key === newVnode.key) {
+     // 进行diff 
+
+     // oldVnode ===  newVnode 什么都不做
+    
+     // oldVnode.children && newVnode.children // 最复杂情况 
+
+   } else {
+     // 不进行diff对比 直接 删除旧的 创建新的
+   }
+}
+*/
+
+
+
+
+
+
+## 11 
+ 
++ [你知道v-model的原理吗？说说看](https://github.com/haizlin/fe-interview/issues/560) 5
++ [你有使用过vue开发多语言项目吗？说说你的做法？](https://github.com/haizlin/fe-interview/issues/559) 3
++ [在使用计算属性的时，函数名和data数据源中的数据可以同名吗？](https://github.com/haizlin/fe-interview/issues/558) 3
++ [跟keep-alive有关的生命周期是哪些？描述下这些生命周期](https://github.com/haizlin/fe-interview/issues/551) 3
++ [你知道vue中key的原理吗？说说你对它的理解](https://github.com/haizlin/fe-interview/issues/545) 5
++ [你知道style加scoped属性的用途和原理吗？](https://github.com/haizlin/fe-interview/issues/506) 5
++ [你期待vue3.0有什么功能或者改进的地方？](https://github.com/haizlin/fe-interview/issues/489) 5
++ [在vue事件中传入$event，使用e.target和e.currentTarget有什么区别？](https://github.com/haizlin/fe-interview/issues/471) 5
++ [vue中什么是递归组件？举个例子说明下？](https://github.com/haizlin/fe-interview/issues/452) 5
++ [说说你对Object.defineProperty的理解](https://github.com/haizlin/fe-interview/issues/448) 5
++ [vue组件里写的原生addEventListeners监听事件，要手动去销毁吗？为什么？](https://github.com/haizlin/fe-interview/issues/447) 5
++ [vue组件里的定时器要怎么销毁？](https://github.com/haizlin/fe-interview/issues/446) 5
++ [vue组件会在什么时候下被销毁？](https://github.com/haizlin/fe-interview/issues/445) 3
++ [使用vue渲染大量数据时应该怎么优化？说下你的思路！](https://github.com/haizlin/fe-interview/issues/444) 5
++ `<template></template>`[有什么用？](https://github.com/haizlin/fe-interview/issues/439) 3
++ [说说你对slot的理解有多少？slot使用场景有哪些？](https://github.com/haizlin/fe-interview/issues/431) 5
++ [你有使用过动态组件吗？说说你对它的理解](https://github.com/haizlin/fe-interview/issues/430) 1
++ [你了解vue的diff算法吗？](https://github.com/haizlin/fe-interview/issues/425) 5
++ [vue如何优化首页的加载速度？](https://github.com/haizlin/fe-interview/issues/424) 5
++ [你知道nextTick的原理吗？](https://github.com/haizlin/fe-interview/issues/363) 5
++ [说说你对proxy的理解](https://github.com/haizlin/fe-interview/issues/359) 5
++ [用vue怎么实现一个换肤的功能？](https://github.com/haizlin/fe-interview/issues/357) 5
++ [有在vue中使用过echarts吗？踩过哪些坑？如何解决的？](https://github.com/haizlin/fe-interview/issues/356) 5
++ [vue性能的优化的方法有哪些？](https://github.com/haizlin/fe-interview/issues/354) 5
++ [SSR解决了什么问题？有做过SSR吗？你是怎么做的？](https://github.com/haizlin/fe-interview/issues/353) 5
++ [vue在created和mounted这两个生命周期中请求数据有什么区别呢？](https://github.com/haizlin/fe-interview/issues/348) 5
++ [vue父子组件双向绑定的方法有哪些？](https://github.com/haizlin/fe-interview/issues/347)  5
++ [vue怎么获取DOM节点？](https://github.com/haizlin/fe-interview/issues/346) 1
++ [你了解什么是高阶组件吗？可否举个例子说明下？](https://github.com/haizlin/fe-interview/issues/332) 3
++ [如何实现一个虚拟DOM？说说你的思路](https://github.com/haizlin/fe-interview/issues/325) 5
++ [说说你对SPA单页面的理解，它的优缺点分别是什么？](https://github.com/haizlin/fe-interview/issues/322) 5
++ [写出你常用的指令有哪些？](https://github.com/haizlin/fe-interview/issues/317) 5
++ [手写一个自定义指令及写出如何调用](https://github.com/haizlin/fe-interview/issues/316) 5
++ [DOM渲染在哪个周期中就已经完成了？](https://github.com/haizlin/fe-interview/issues/312) 5
++ [第一次加载页面时会触发哪几个钩子？](https://github.com/haizlin/fe-interview/issues/311) 5
++ [vue生命周期总共有几个阶段？](https://github.com/haizlin/fe-interview/issues/310) 5
++ [vue生命周期的作用是什么？](https://github.com/haizlin/fe-interview/issues/309) 5
++ [如何引入scss？引入后如何使用？](https://github.com/haizlin/fe-interview/issues/307)
++ [使用vue开发过程你是怎么做接口管理的？](https://github.com/haizlin/fe-interview/issues/306) 3
++ [你有封装过axios吗？主要是封装哪方面的？](https://github.com/haizlin/fe-interview/issues/303) 5
++ [如何中断axios的请求？](https://github.com/haizlin/fe-interview/issues/302) 5
++ [说说你对vue的mixin的理解，有什么应用场景？](https://github.com/haizlin/fe-interview/issues/287) 5
++ [SPA首屏加载速度慢的怎么解决？](https://github.com/haizlin/fe-interview/issues/286) 5
++ [v-if和v-for的优先级是什么？如果这两个同时出现时，那应该怎么优化才能得到更好的性能？](https://github.com/haizlin/fe-interview/issues/270) 5
++ [分别说说vue能监听到数组或对象变化的场景，还有哪些场景是监听不到的？无法监听时有什么解决方案？](https://github.com/haizlin/fe-interview/issues/269) 5
++ [$nextTick有什么作用？](https://github.com/haizlin/fe-interview/issues/268) 5
++ [说说你对keep-alive的理解是什么？](https://github.com/haizlin/fe-interview/issues/259) 5
++ [v-show和v-if有什么区别？使用场景分别是什么？](https://github.com/haizlin/fe-interview/issues/232) 5
++ [说说你对MVC、MVP、MVVM模式的理解 ](https://github.com/haizlin/fe-interview/issues/231)5
++ [vue和react有什么不同？使用场景是什么？](https://github.com/haizlin/fe-interview/issues/225) 5
+
+
+
+
+## 问：$set 
++ 首先 defineProperty 是可以监听 通过下标来修改数组的 ，不采用defineProperty 而是用$set 是因为 
++ 基于 用户 对 数据类型使用习惯的权衡，
+    - 当定义数组时，更倾向于 大量的多条数据，
+    - 当定义对象时，更倾向于 少量的固定数据，
+    - 这样设计的好处是  牺牲 用户体验 换取 性能稳定 
++ 尤雨溪在 issue 上回答过这个问题 
+
+
+
+## 异步组件/延迟组件？
+
++ 异步组件 
+    - 是什么
+        * 异步组件就是异步加载的组件
+    - 应用场景
+        * 初始化不需要显示的组件 可以用异步组件优化 当用户需要看的时候 才加载
+        * 路由懒加载 也是异步组件实现的
+    - 好处
+        * 提高用户体验，加快页面的载入速度，同时减少初始加载时的资源消耗。
+
+
+## keep-alive用法
+
+是什么  用来缓存切换隐藏的组件实例 
+好处
+缺点
+应用场景 Tab栏切换等
+
+
+## keep-alive生命周期钩子
+activated deactivated 激活和失活 触发 
+mounted unmounted 只有首次挂载和彻底销毁时触发
+
+
+## keep-alive的include属性 
+
+include是白名单  只有匹配的组件会被缓存（支持字符串、正则、数组）：表示哪些组件会被缓存 
+
+  <keep-alive :include="['ComponentA', 'ComponentB']">
+ 
+## keep-alive 的exclude属性
+include是黑名单 匹配的组件**不会**被缓存：
+
+## keep-alive 动态设置 include/exclude
+```js
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
+// 默认只缓存列表页
+const cachedComponents = ref(['ListPage'])
+
+watch(
+  () => route.fullPath,
+  () => {
+    const { name, meta } = route
+    if (meta.keepAlive && name && !cachedComponents.value.includes(name)) {
+      cachedComponents.value.push(name)
+    }
+  },
+  { immediate: true }
+)
+
+
+比如场景：当前列表页 跳转详情页 再回来 需要keep-alive，当前列表页 跳转 不是详情页 回来 不需要keep-alive 
+，因为跳转的目标是后端动态配置的。
+也就是说 需要动态设置 include 
+
+从详情页返回退出 
+```
+
+## keep-alive max属性
+
+max属性是 限制最多缓存多少个组件实例，超出时会**自动淘汰最久未访问的**（LRU 策略）：
+ 
+好处：避免缓存过多导致内存溢出
+
+  <!-- 最多缓存 5 个组件 -->
+  <keep-alive :max="5">
+
+ 
+
+ 
