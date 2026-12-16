@@ -1,88 +1,8 @@
-
-# v-model
-
-- 是否可以传 v-model 取决于 组件封装者有没有提供 v-model 功能
-- 原生 input 虽然不支持 v-model 但支持 value 属性和 input 事件
-
-```vue
-<script setup>
-const a = ref(0);
-
-</script>
-
-<template> 
-  <组件 v-model:xxx="a" / >
-</template>
-
-```
-
-
-
-```vue
-<script setup>
-
-// 组件内部
-
-const props = defineProps({
-   xxx: {
-     type: Number,
-     default: 0
-   }
-})
-const emit = defineEmits([
-  "update:xxx",
-])
-</script>
-```
-
-
-```js
-model: { prop: 'input', event: 'change' }
-
-defineModel({
-  prop: 'input',
-  event: 'change' 
-})
-```
-
-
-
-
-### v-model 
-> 双向数据绑定 从视图到数据 v-bind 从数据到视图 v-on    v-bind + v-on = v-model
-> v2只能传一个v-model 多个用 v-bind + .sync
-```js
-<el-input :value="value" @input="value = $event" /> 
-
-如果input事件仅仅只是修改value值 那么可以简写为
-<el-input v-model="value" />
-如果input事件除了修改value值 还有其他操作 那么就不能简写了
-只能写全 并且在事件函数内部手动修改value值 然后做其他操作
  
-
-<my-test :a.sync="value1" :b.sync="value2" /> 
-  
-  文本输入框 -- value
-  单选框 -- checked  传v-model的变量  因为单选框没有value属性 只有checked 所以需要手动传value值   
-  多选框 -- checked  传v-model的变量  因为多选框没有value属性 只有checked 所以需要手动传value值   因为是多选框 所以初始值给[]
-  下拉框 -- value 
-  文本域 -- value
-  自定义组件 -- value 
-
-export default { 
-  // model的value和input 这是默认的 不写也是这样
-  // 当一个组件的model配置项是这样 我们传递的v-model才相当于 
-  // 传递了 :value="" @input="" 
-  // 如果我们修改为 model: { prop: 'checked', event: 'change' }
-  // 那么传递的v-model 就相当于 传递了 :checked="" @change=""
-  model: { prop: 'value', event: 'input' }, 
-
-  
-}
-  v-model的修饰符
-// > v-model.lazy=""  把input事件改成change事件 
-// > v-model.number=""    把用户输入的值转为 数值类型 
-// > v-model.trim=""  把用户输入的值去掉前后空格
+##  v-model
+v-model 等价于 
+```js
+<my-test :a.sync="value1" :b.sync="value2" />  
 
  vue3的v-model 
 <my-test v-model="value" /> 
@@ -93,14 +13,10 @@ export default {
 相当于
 <my-test :abc="value" @update:abc="value = $event" />
 
-
- vue3相当于 内部少了 model 这个配置项   v3的 v-model 类似于 v2的 .sync 
-
 ```
 
 
 ## 响应式数据
-
 
 ## 数据双向绑定 
 数据双向绑定是 数据变化界面自动更新，界面上的用户输入也会自动更新数据。
@@ -117,18 +33,36 @@ v-model 是数据双向绑定的语法糖。
 
 数据双向绑定 = v-model = v-bind v-on = 数据变化界面自动更新，界面上的用户输入也会自动更新数据 
 
+
+
+v2和v3的区别是  
+区别1：默认值
+v2默认是 value 和 input 通过 model配置项的 model.prop 和 model.event 修改
+v3默认是 modelValue 和 update:modelValue ，移除了model配置项 直接在 v-model 上直接传参数  通过 v-model:title="pageTitle" /> 
+
+区别2：多个v-model
+v2 多个v-model 需要使用 .async 修饰符
+v3 直接可以支持多个v-model 
+
+区别3 自定义修饰符 
+v2的v-model不支持自定义修饰符 只有 .trim、.number、.lazy）。
+v3的v-model支持自定义修饰符 例如 v-model.capitalize="pageTitle"，子组件可通过 modelModifiers prop 获取修饰符信息。
+
+ 
+## defineModel
+defineModel 返回的 ref 和父组件绑定的值同步。旧写法需要用 defineProps、defineEmits接收v-model。defineModel就简写为一句了。
+defineModel就是一个语法糖。
+```js
+const title = defineModel('title', {}) 
+<input v-model="title" >
+```
+
+defineModel 
 const model = defineModel<string>({ default: '1' });
-    <HInput v-model="model" />
+<HInput v-model="model" />
+defineModel
 
 
-
-value	input = modelValue update:modelValue 
-
-v2默认是 value 和 input 通过 model配置项修改 prop 和    model: { prop: 'title', event: 'change' },
-v3默认是 modelValue 和 update:modelValue   通过 v-model:title="pageTitle" /> 直接修改 传递多个v-model 
-
-v2和v3的区别是 
-1. v3 取消了 .sync 修饰符与 model 选项，
 
 ## defineProperty + 发布订阅模式
 Vue 2：Object.defineProperty + 发布订阅
