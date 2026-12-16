@@ -1,0 +1,21 @@
+{
+  "name": "app-micro-vue2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "webpack serve --mode development",
+    "build": "webpack --mode production"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.17.1",
+  "dependencies": {
+    "vue": "^2.7.16",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "vue-loader": "^15.11.1"
+  }
+}
