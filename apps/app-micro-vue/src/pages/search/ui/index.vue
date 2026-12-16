@@ -21,10 +21,26 @@ function handleEnter() {
   searchStore.handleSearch(searchStore.keyword);
   searchStore.updateKeyword('');
 }
+const a = ref('bj');
 </script>
 
 <template>
   <div class="search">
+    {{ a }}
+    <!-- <input
+      v-model="a"
+      type="text"
+    /> -->
+    <select
+      id="city"
+      v-model="a"
+      name="city"
+    >
+      <option value="">请选择城市</option>
+      <option value="bj">北京</option>
+      <option value="sh">上海</option>
+      <option value="gz">广州</option>
+    </select>
     <NavBar />
     <div
       class="content"
