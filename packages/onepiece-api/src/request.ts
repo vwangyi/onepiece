@@ -28,16 +28,27 @@ export async function request<T>(
   }
 }
 
-request.get = function <T>(
+function get<T>(
   url: string,
   config: AxiosRequestConfig,
 ): Promise<ResponseData<T>> {
-  return request<T>({ url, method: 'GET', ...config });
-};
+  return request<T>({
+    url,
+    method: 'GET',
+    ...config,
+  });
+}
 
-request.post = function <T>(
+function post<T>(
   url: string,
   config: AxiosRequestConfig,
 ): Promise<ResponseData<T>> {
-  return request<T>({ url, method: 'POST', ...config });
-};
+  return request<T>({
+    url,
+    method: 'POST',
+    ...config,
+  });
+}
+
+request.get = get;
+request.post = post;

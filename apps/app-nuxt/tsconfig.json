@@ -4,6 +4,11 @@
   "buildOptions": {
     "declaration": true
   },
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "types": ["@nuxt/types", "@vue/runtime-core", "@vue/runtime-dom"]
+  },
   "references": [
     {
       "path": "./.nuxt/tsconfig.app.json"
