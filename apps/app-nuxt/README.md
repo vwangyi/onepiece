@@ -1,3 +1,9 @@
+# nuxt框架使用场景：
+
+1. 需要 SEO 的内容型网站。比如公司官网、个人博客。
+2. 公司小 又想统一技术栈。nuxt就是Vue+Nodejs的全栈框架。
+3. https://liuyuyang.net/record
+
 # Nuxt Content Starter
 
 Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.

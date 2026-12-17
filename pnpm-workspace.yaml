@@ -36,3 +36,6 @@ catalog:
   vue-router: ^5.2.0
   vue-virtual-scroller: ^3.0.4
   zod: ^4.6.7
+
+onlyBuiltDependencies:
+  - esbuild
