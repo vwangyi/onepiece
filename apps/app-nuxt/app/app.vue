@@ -1,4 +1,6 @@
 <template>
+  <div>123</div>
+  <!-- 
   <NuxtRouteAnnouncer />
-  <NuxtPage />
+  <NuxtPage /> -->
 </template>
