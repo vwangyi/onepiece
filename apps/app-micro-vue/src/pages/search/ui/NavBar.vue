@@ -11,6 +11,12 @@ const data = [
   { title: 'ERP', path: '/erp' },
   { title: '柜面', path: '/teller' },
 ];
+
+defineExpose({
+  getData() {
+    return data;
+  },
+});
 </script>
 <template>
   <div

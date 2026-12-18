@@ -15,7 +15,6 @@ export const useSearchStore = defineStore('search', () => {
   function updateKeyword(v: string) {
     keyword.value = v;
   }
-  /* 需求：11 */
   async function updateLinks() {
     // 调用后端api接口方法 都应该传泛型 并且泛型和返回值数据类型一致
     links.value = await getSearch<Links[]>();

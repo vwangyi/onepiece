@@ -10,6 +10,12 @@ export default {
       b: 'bj',
     };
   },
+  beforeCreate() {
+    console.log('beforeCreate', this.a, this.b);
+  },
+  created() {
+    console.log('beforeCreate', this.a, this.b);
+  },
   computed: {
     vueVersion() {
       return this.version;

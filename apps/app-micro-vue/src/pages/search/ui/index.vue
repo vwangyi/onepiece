@@ -3,18 +3,20 @@ import NavBar from './NavBar.vue';
 import HInput from './h-input.vue';
 import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, useTemplateRef } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
 import { bgc } from 'onepiece-utils';
-// <script>
-// export default { name: '哈哈' };
-//
+
 console.log('SearchBox', SearchBox);
 const searchStore = useSearchStore();
+
+const navBarRef = useTemplateRef('navBarRef');
 
 onMounted(() => {
   document.title = 'Google';
   searchStore.updateLinks();
+
+  console.log('navBarRef', navBarRef.value!.getData());
 });
 
 function handleEnter() {
@@ -41,7 +43,7 @@ const a = ref('bj');
       <option value="sh">上海</option>
       <option value="gz">广州</option>
     </select>
-    <NavBar />
+    <NavBar ref="navBarRef" />
     <div
       class="content"
       :style="{}"
