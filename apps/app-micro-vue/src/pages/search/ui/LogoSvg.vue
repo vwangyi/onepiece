@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import GoogleSvg from './google-svg.svg';
-import { bgc } from 'onepiece-utils';
+import { bgc } from '@ninny/utils';
 </script>
 <template>
   <div

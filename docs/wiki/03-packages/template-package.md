@@ -16,7 +16,7 @@
 
 ## 2. 发布
 
-- 当前只发布 `onepiece-utils`：`pnpm publish:utils`
+- 当前只发布 `@ninny/utils`：`pnpm publish:utils`
 - 新包如需发布：版本策略（changeset / 手动）：TODO
 
 ## 3. 检查清单

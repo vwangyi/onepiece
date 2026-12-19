@@ -1,5 +1,5 @@
 {
-  "name": "onepiece",
+  "name": "ninny",
   "private": true,
   "version": "1.0.0",
   "main": "index.js",
@@ -32,7 +32,7 @@
     "build:packages": "",
     "// 统一publish所有子包": "pnpm publish:packages",
     "publish:packages": "",
-    "publish:utils": "pnpm --filter \"onepiece-utils\" publish --no-git-checks",
+    "publish:utils": "pnpm --filter \"@ninny/utils\" publish --no-git-checks",
     "kill-port": "node scripts/kill-port.mjs"
   },
   "config": {
@@ -133,8 +133,8 @@
     "lodash": "catalog:",
     "lodash-es": "file:node_packages/lodash-es-4.18.1.tgz",
     "marked": "catalog:",
-    "onepiece-api": "workspace:*",
-    "onepiece-utils": "workspace:*",
+    "@ninny/api": "workspace:*",
+    "@ninny/utils": "workspace:*",
     "pinia": "catalog:",
     "pinia-plugin-persistedstate": "catalog:",
     "prismjs": "catalog:",

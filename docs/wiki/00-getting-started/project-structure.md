@@ -14,8 +14,8 @@ onepiece/
 │   ├── app-node-nest/            # NestJS 后端服务
 │   └── app-nuxt/            # Nuxt 应用
 ├── packages/                # 跨应用共享包（workspace:*）
-│   ├── onepiece-utils/      # 工具库
-│   ├── onepiece-api/        # 接口层
+│   ├── @ninny/utils/      # 工具库
+│   ├── @ninny/api/        # 接口层
 │   ├── onepiece-config/     # 通用配置
 │   ├── onepiece-design(-vue/-react)  # 设计系统
 │   ├── onepiece-entities/ onepiece-features/ onepiece-shared/ onepiece-types/

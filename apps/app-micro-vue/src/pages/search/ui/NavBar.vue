@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { bgc } from 'onepiece-utils';
+import { bgc } from '@ninny/utils';
 const data = [
   { title: '简历', path: '/resume' },
   { title: '消息', path: '/messages' },
@@ -11,6 +11,12 @@ const data = [
   { title: 'ERP', path: '/erp' },
   { title: '柜面', path: '/teller' },
 ];
+
+defineExpose({
+  getData() {
+    return data;
+  },
+});
 </script>
 <template>
   <div
