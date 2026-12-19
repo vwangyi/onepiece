@@ -10,6 +10,7 @@
     }
   ],
   "ignorePaths": [
+    "scripts/check.cjs",
     "**/node_modules/**",
     "**/dist/**",
     "**/build/**",
