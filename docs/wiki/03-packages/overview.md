@@ -6,8 +6,8 @@
 
 | 包名                                          | 用途       | 使用方 | 构建 | 发布   |
 | --------------------------------------------- | ---------- | ------ | ---- | ------ |
-| onepiece-utils                                | 通用工具   | TODO   | TODO | 已发布 |
-| onepiece-api                                  | 接口层     | TODO   | TODO | TODO   |
+| @ninny/utils                                  | 通用工具   | TODO   | TODO | 已发布 |
+| @ninny/api                                    | 接口层     | TODO   | TODO | TODO   |
 | onepiece-config                               | 通用配置   | TODO   | TODO | TODO   |
 | onepiece-design / design-vue / design-react   | 设计系统   | TODO   | TODO | TODO   |
 | onepiece-entities / features / shared / types | TODO       | TODO   | TODO | TODO   |

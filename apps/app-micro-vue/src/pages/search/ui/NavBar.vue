@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { bgc } from 'onepiece-utils';
+import { bgc } from '@ninny/utils';
 const data = [
   { title: '简历', path: '/resume' },
   { title: '消息', path: '/messages' },

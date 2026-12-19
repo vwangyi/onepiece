@@ -1,5 +1,5 @@
 {
-  "name": "onepiece-api",
+  "name": "@ninny/api",
   "version": "1.0.1",
   "description": "",
   "main": "index.js",
@@ -9,11 +9,14 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.17.1",
   "buildOptions": {
-    "name": "onepiece-api",
+    "name": "@ninny/api",
     "formats": [
       "esm",
       "cjs",

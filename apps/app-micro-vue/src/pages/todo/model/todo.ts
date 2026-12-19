@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import type { TaskDTO, Task, TaskCategory } from './types';
 import * as ToDo from '../api/todo';
-import { isArray } from 'onepiece-utils';
+import { isArray } from '@ninny/utils';
 
 export const useTodoStore = defineStore('todo', () => {
   const tasks = ref<Task[]>([]);

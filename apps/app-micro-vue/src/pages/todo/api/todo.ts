@@ -1,5 +1,5 @@
-import { request } from 'onepiece-api';
-import type { ResponseData } from 'onepiece-api';
+import { request } from '@ninny/api';
+import type { ResponseData } from '@ninny/api';
 import type { TaskDTO } from '../model/types';
 
 export function create() {

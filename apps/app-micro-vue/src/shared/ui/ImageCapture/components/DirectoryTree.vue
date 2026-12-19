@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { isArray } from 'onepiece-utils';
+import { isArray } from '@ninny/utils';
 
 function childrenLength(children: unknown): number | '' {
   if (isArray(children)) {

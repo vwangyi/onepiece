@@ -1,5 +1,5 @@
 {
-  "name": "onepiece-utils",
+  "name": "@ninny/utils",
   "version": "1.0.1",
   "description": "",
   "main": "index.js",
@@ -13,7 +13,7 @@
   "license": "ISC",
   "packageManager": "pnpm@10.17.1",
   "buildOptions": {
-    "name": "onepiece-utils",
+    "name": "@ninny/utils",
     "formats": [
       "esm",
       "cjs",

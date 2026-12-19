@@ -2,7 +2,7 @@
 import gSvg from './g-svg.svg';
 import { onMounted, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
-import { setFavicon } from 'onepiece-utils';
+import { setFavicon } from '@ninny/utils';
 
 const router = useRouter();
 

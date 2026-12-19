@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue';
-import { bgc } from 'onepiece-utils';
+import { bgc } from '@ninny/utils';
 
 const props = defineProps<{
   keyword: string;

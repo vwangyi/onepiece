@@ -5,7 +5,7 @@ import SearchBox from './SearchBox.vue';
 import LogoSvg from './LogoSvg.vue';
 import { ref, onMounted, useTemplateRef } from 'vue';
 import { useSearchStore } from '@/pages/search/model/search';
-import { bgc } from 'onepiece-utils';
+import { bgc } from '@ninny/utils';
 
 console.log('SearchBox', SearchBox);
 const searchStore = useSearchStore();

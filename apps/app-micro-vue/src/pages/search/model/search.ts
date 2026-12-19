@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import { getSearch } from 'onepiece-api';
+import { getSearch } from '@ninny/api';
 
 interface Links {
   key: number;

@@ -59,7 +59,7 @@ async function getRollupConfig(root) {
 
 - **基本模型**：entry → output；`format` 为 `esm` / `cjs` / `iife` 的区别与用途
 - **`external` + `globals`**：为什么 vue/axios 不打包（由宿主提供），iife 下需映射成全局变量名
-- **iife 的 `name`**：必须合法 JS 标识符，所以要把 `onepiece-utils` 这种 kebab-case 转驼峰 —— 这里的正则 `replace(/[^a-zA-Z0-9_$]+(.)?/g, ...)` 必读
+- **iife 的 `name`**：必须合法 JS 标识符，所以要把 `@ninny/utils` 这种 kebab-case 转驼峰 —— 这里的正则 `replace(/[^a-zA-Z0-9_$]+(.)?/g, ...)` 必读
 - **插件机制**：插件是一个带 `transform`/`resolveId`/`load` 钩子的对象，链式顺序会影响结果
 - **本项目用到的 7 个插件各自解决什么**：
   - `@rollup/plugin-node-resolve` 裸包名解析

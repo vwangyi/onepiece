@@ -19,10 +19,8 @@ export const clearDist = packageName => {
 };
 
 const packages = [
-  'onepiece-api', // api
-  'onepiece-utils', // utils
-  // 'onepiece-design', // 组件
-  // 'onepiece-hooks', // hooks
+  'api', // api
+  'utils', // utils
 ];
 
 // 获取所有子包的绝对路径
